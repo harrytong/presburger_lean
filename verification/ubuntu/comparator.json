@@ -1,0 +1,25 @@
+{
+  "challenge_module": "PresburgerEssayChallenge",
+  "solution_module": "PresburgerEssayTheorems",
+  "theorem_names": [
+    "YuTong.Presburger.Essay.theorem1",
+    "YuTong.Presburger.Essay.theorem2",
+    "YuTong.Presburger.Essay.theorem3",
+    "YuTong.Presburger.Essay.theorem4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "Lean paranoid": [
+      "/home/auditor/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+      "--silent",
+      "--from-export"
+    ],
+    "nanoda": [
+      "/home/auditor/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+    ]
+  }
+}

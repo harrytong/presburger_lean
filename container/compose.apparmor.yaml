@@ -1,0 +1,4 @@
+services:
+  audit:
+    security_opt:
+      - apparmor=unconfined

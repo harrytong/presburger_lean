@@ -131,7 +131,6 @@ theorem time_only (p : TapeMachine.Program) (w : TapeMachine.Word) (k d : Nat) (
 theorem square_length (k n : Nat) :
     (Encoding.encodeFormula (squareFormula k n)).length = 2820*k+6916 := by
   simp only [squareFormula,productAt,plug_length,indexAt,Capacity.capacity_length]
-  omega
 
 theorem guard_length (n : Nat) : (Encoding.encodeFormula (pairGuard n)).length = 36 := by rfl
 
@@ -162,7 +161,7 @@ theorem power_length (k h n : Nat) :
 theorem maskLimit_length (k n : Nat) :
     (Encoding.encodeFormula (maskLimit k n)).length = 2860*k+6924 := by
   simp only [maskLimit,Encoding.encodeFormula,Encoding.encodeTerm,slot,TapeMachine.index_length,
-    List.length_cons,List.length_append,power_length]
+    List.length_cons,List.length_nil,List.length_append,power_length]
   omega
 
 theorem sentence_length (p : TapeMachine.Program) (w : TapeMachine.Word) (k d : Nat) (b : Bool) :

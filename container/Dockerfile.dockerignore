@@ -1,0 +1,11 @@
+**
+!/*.lean
+/Audit.lean
+!/audit_presburger.py
+!/verify.py
+!/verify_presburger_essay_theorems.py
+!/lean-toolchain
+!/lakefile.toml
+!/lake-manifest.json
+!/dependency-revisions.json
+!/presburger_comparator.json

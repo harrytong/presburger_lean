@@ -160,7 +160,7 @@ def inspect_modules(group, lean, env, run, start):
     return counts
 
 
-def perform(run, report):
+def perform(run, report, three_kernels=False):
     def phase(name):
         report["phase"] = name
         save(run / "result.json", report)
@@ -192,6 +192,18 @@ def perform(run, report):
     report["lean"] = capture([lean, "--version"])
     if not re.search(r"\bversion 4\.36\.0(?:,|\s|\))", report["lean"]):
         raise ValueError(f"Unexpected compiler: {report['lean']}")
+    comparator_config = cfg
+    if three_kernels:
+        external = {
+            "Lean paranoid": [str(bindir / "leanchecker-paranoid"), "--silent", "--from-export"],
+            "nanoda": [str(bindir / "nanoda_bin")],
+        }
+        for name, command in external.items():
+            if not os.path.isfile(command[0]) or not os.access(command[0], os.X_OK):
+                raise ValueError(f"{name} executable is missing or unavailable: {command[0]}")
+        comparator_config = run / "comparator.json"
+        save(comparator_config, {**config, "external_kernels": external})
+        report["comparator_config_sha256"] = sha(comparator_config)
     phase("locked dependencies")
     manifest_path = ROOT / "lake-manifest.json"
     revisions = read(ROOT / "dependency-revisions.json")
@@ -250,32 +262,42 @@ def perform(run, report):
     report["essay_audit"] = {"status": "passed", "targets": TARGETS, "log_sha256": sha(essay_log)}
 
     phase("Comparator")
-    args = [lake, "comparator", "--config", cfg]
+    args = [lake, "comparator", "--config", comparator_config]
     if os.name == "nt":
         args.append("--inadvisably-no-sandbox")
     report.update(comparator_command=list(map(str, args)), sandbox=os.name != "nt",
                   permitted_axioms=sorted(AXIOMS))
+    save(run / "result.json", report)
+    label = "Comparing the four essay statements with " + ", ".join(report["kernels"])
     try:
-        live("Comparing four essay statements with Lean's default kernel", args, env, run / "comparator.log")
+        live(label, args, env, run / "comparator.log")
     except subprocess.CalledProcessError as exc:
         report["comparator_exit_code"] = exc.returncode
         raise
-    report.update(comparator_exit_code=0, kernels={"Lean default": {"status": "accepted"}})
+    report["comparator_exit_code"] = 0
+    if three_kernels and sha(comparator_config) != report["comparator_config_sha256"]:
+        raise ValueError("Comparator configuration changed during the audit.")
+    for kernel in report["kernels"].values():
+        kernel["status"] = "accepted"
     if names != modules() or report["inputs_sha256"] != input_hashes(names):
         raise ValueError("The project inputs changed during this run.")
 
 
 def main():
-    if sys.argv[1:]:
-        raise ValueError("Run audit_presburger.py from the official checkout without arguments.")
+    if sys.argv[1:] not in ([], ["--three-kernels"]):
+        raise ValueError("Usage: audit_presburger.py [--three-kernels]")
+    three_kernels = sys.argv[1:] == ["--three-kernels"]
+    if three_kernels and sys.platform != "linux":
+        raise ValueError("The three-kernel run requires the Linux audit environment.")
+    kernels = ["Lean default", "Lean paranoid", "nanoda"] if three_kernels else ["Lean default"]
     with locked():
         run = Path(tempfile.mkdtemp(prefix=datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%SZ-"), dir=AUDIT))
         report = {"platform": platform.platform(), "machine": platform.machine(),
-                  "started": stamp(), "status": "running", "kernels": {"Lean default": {"status": "pending"}}}
+                  "started": stamp(), "status": "running", "kernels": {name: {"status": "pending"} for name in kernels}}
         record = run / "result.json"
         print("Verification record:", record, flush=True)
         try:
-            perform(run, report)
+            perform(run, report, three_kernels)
             report.update(status="passed", phase="complete")
         except BaseException as exc:
             report.update(status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",

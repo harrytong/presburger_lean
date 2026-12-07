@@ -54,8 +54,12 @@ Lake builds the project’s proof modules and the two essay modules, reusing up-
 
 Each invocation creates a dated directory under `audit_full/` containing its own `result.json` and logs. The JSON records the platform, compiler version, source hashes, module inventory, sandbox mode, and verdict. The driver accepts a run only after every stage succeeds on that machine. Optional `*Cases.lean` simulations are outside the proof audit.
 
+## Container build and audit
+
+Docker Compose builds the pinned Lean toolchain and runs the full audit in one Ubuntu container. The container runs Comparator once on the four essay statements. Ubuntu and Docker Desktop for Windows (Linux containers) use the same Dockerfile and Compose service. Set `LEAN_NUM_THREADS` to suit the CPU cores available to Docker and the capacity you want to reserve for other work. The maintainer uses 24 on the Ubuntu server and 8 on the Windows workstation. Setup, commands, and instructions for collecting the logs are in the [container runbook](container/README.md).
+
 ## Recorded verification
 
 On December 7, 2026, the maintainer’s Windows checkout passed the four essay theorem type and axiom checks. Comparator accepted all four exported solution targets with Lean’s default kernel. The permitted axioms were `propext`, `Classical.choice`, and `Quot.sound`. Comparator ran with sandboxing disabled on Windows. The four `sorry` declarations in the challenge file are placeholders for the reference statements.
 
-For an independent Ubuntu result, run the full driver in the Ubuntu checkout and use the record produced there. [Contributor instructions](AGENTS.md)
+The Lean 4.36.0 formalization passed the full build and axiom audit on Ubuntu. Sandboxed Comparator accepted the four essay theorem statements and their exported proofs. The run recorded hashes for the audited inputs. [Ubuntu verification record](verification/ubuntu/result.json) · [Comparator configuration](verification/ubuntu/comparator.json) · [Comparator log](verification/ubuntu/comparator.log)

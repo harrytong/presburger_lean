@@ -1,0 +1,22 @@
+name: presburger-verification
+services:
+  audit:
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+    init: true
+    user: "12001:12001"
+    environment:
+      LEAN_NUM_THREADS: "${LEAN_NUM_THREADS:-24}"
+      XDG_RUNTIME_DIR: /run/user/12001
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges
+      - seccomp=unconfined
+      - systempaths=unconfined
+    tmpfs:
+      - /run/user/12001:rw,nosuid,nodev,mode=0700,uid=12001,gid=12001
+    volumes:
+      - lake:/work/.lake
+volumes:
+  lake:
