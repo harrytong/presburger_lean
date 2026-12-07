@@ -36,6 +36,28 @@ inductive Term (n : ℕ) where
   | succ : Term n → Term n
   | add : Term n → Term n → Term n
 
+namespace Encoding
+
+/-- The 14-symbol prefix alphabet for encoding original formulas. -/
+inductive Token where
+  | zero | var | indexStep | indexEnd | succ | add
+  | eq | neg | conj | disj | imp | iff | ex | all
+  deriving DecidableEq, Repr
+
+/-- Unary de Bruijn index with an end token. -/
+def encodeIndex : ℕ → List Token
+  | 0 => [.indexEnd]
+  | i + 1 => .indexStep :: encodeIndex i
+
+/-- Prefix encoding of a term. -/
+def encodeTerm {n : ℕ} : Term n → List Token
+  | .zero => [.zero]
+  | .var i => .var :: encodeIndex i.val
+  | .succ t => .succ :: encodeTerm t
+  | .add s t => .add :: (encodeTerm s ++ encodeTerm t)
+
+end Encoding
+
 namespace Term
 
 /-- Evaluate a term at a valuation. -/
@@ -44,6 +66,17 @@ def eval {n : ℕ} : Term n → Env n → ℕ
   | .var i, ρ => ρ i
   | .succ t, ρ => eval t ρ + 1
   | .add s t, ρ => eval s ρ + eval t ρ
+
+/-- Expanded term size: numerals and fixed multiplication use their syntax. -/
+def symbolLength {n : ℕ} : Term n → ℕ
+  | .zero => 1
+  | .var _ => 1
+  | .succ t => 1 + symbolLength t
+  | .add s t => 1 + symbolLength s + symbolLength t
+
+def numeral {n : ℕ} : ℕ → Term n
+  | 0 => .zero
+  | k + 1 => .succ (numeral k)
 
 /-- Multiplication by a FIXED numeral is repeated addition, not a new symbol. -/
 def scale {n : ℕ} : ℕ → Term n → Term n
@@ -83,10 +116,10 @@ def eval {n : ℕ} : Atom n → Env n → Prop
 
 /-- Decide each atomic arithmetic comparison. -/
 def evalDecidable {n : ℕ} (a : Atom n) (ρ : Env n) : Decidable (a.eval ρ) :=
-  match a with
-  | .eq s t => inferInstanceAs (Decidable (s.eval ρ = t.eval ρ))
-  | .lt s t => inferInstanceAs (Decidable (s.eval ρ < t.eval ρ))
-  | .cong k _ s t => congruenceDecidable k (s.eval ρ) (t.eval ρ)
+  Atom.casesOn (motive := fun b => Decidable (b.eval ρ)) a
+    (fun s t => inferInstanceAs (Decidable (s.eval ρ = t.eval ρ)))
+    (fun s t => inferInstanceAs (Decidable (s.eval ρ < t.eval ρ)))
+    (fun k _ s t => congruenceDecidable k (s.eval ρ) (t.eval ρ))
 
 end Atom
 
@@ -197,10 +230,9 @@ def congruent {n : ℕ} (k : ℕ) (s t : Term n) : Syntax n :=
     (.eq (liftTerm t) (.add (liftTerm s) (Term.scale k (.var 0)))))
 
 /-- Expand a working-language atom into equality-only syntax. -/
-def expandAtom {n : ℕ} : Atom n → Syntax n
-  | .eq s t => .eq s t
-  | .lt s t => less s t
-  | .cong k _ s t => congruent k s t
+def expandAtom {n : ℕ} (a : Atom n) : Syntax n :=
+  Atom.casesOn (motive := fun _ => Syntax n) a
+    Syntax.eq less (fun k _ s t => congruent k s t)
 
 /-- Expansion can introduce quantifiers: QF is relative to the working syntax. -/
 def expand : {n : ℕ} → Formula n → Syntax n
@@ -218,24 +250,6 @@ def expand : {n : ℕ} → Formula n → Syntax n
 end Original
 
 namespace Encoding
-
-/-- The 14-symbol prefix alphabet for encoding original formulas. -/
-inductive Token where
-  | zero | var | indexStep | indexEnd | succ | add
-  | eq | neg | conj | disj | imp | iff | ex | all
-  deriving DecidableEq, Repr
-
-/-- Unary de Bruijn index with an end token. -/
-def encodeIndex : ℕ → List Token
-  | 0 => [.indexEnd]
-  | i + 1 => .indexStep :: encodeIndex i
-
-/-- Prefix encoding of a term. -/
-def encodeTerm {n : ℕ} : Term n → List Token
-  | .zero => [.zero]
-  | .var i => .var :: encodeIndex i.val
-  | .succ t => .succ :: encodeTerm t
-  | .add s t => .add :: (encodeTerm s ++ encodeTerm t)
 
 /-- Prefix encoding of an original formula; each token contributes one unit of input length. -/
 def encodeFormula : {n : ℕ} → Original.Syntax n → List Token
@@ -383,11 +397,10 @@ structure Program where
   transition : Fin states → InputSymbol → Option Bool → Action states
 
 /-- Read a token or endmarker. -/
-def scanInput (w : Word) : Nat → InputSymbol
-  | 0 => .leftEnd
-  | i+1 => match w[i]? with
-    | some t => .token t
-    | none => .rightEnd
+def scanInput (w : Word) (pos : Nat) : InputSymbol :=
+  Nat.casesOn (motive := fun _ => InputSymbol) pos InputSymbol.leftEnd
+    (fun i => Option.casesOn (motive := fun _ => InputSymbol) (w[i]?)
+      InputSymbol.rightEnd InputSymbol.token)
 
 /-- Move a head with saturation at the left boundary. -/
 def shift (i : Nat) : Motion → Nat
@@ -424,9 +437,9 @@ def tick (p : Program) (w : Word) (c : Config p.states) : Config p.states :=
   | .inl q => perform w c (p.transition q (scanInput w c.inputPos) (c.tape c.workPos))
 
 /-- Configuration after a natural number of ticks. -/
-def after (p : Program) (w : Word) : Nat → Config p.states
-  | 0 => initial p
-  | k+1 => tick p w (after p w k)
+def after (p : Program) (w : Word) (k : Nat) : Config p.states :=
+  Nat.rec (motive := fun _ => Config p.states) (initial p)
+    (fun _ previous => tick p w previous) k
 
 /-- The clock requirement singles out the first halt even though terminal states are absorbing. -/
 def Halts (p : Program) (w : Word) (b : Bool) (time space : Nat) : Prop :=

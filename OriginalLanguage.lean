@@ -131,10 +131,20 @@ theorem congruent_correct {n : ℕ} (k : ℕ) (s t : Term n) (ρ : Env n) :
   exact congruent_witness k (s.eval ρ) (t.eval ρ)
 
 /-- Expand a working-language atom into equality-only syntax. -/
-def expandAtom {n : ℕ} : Atom n → Syntax n
-  | .eq s t => .eq s t
-  | .lt s t => less s t
-  | .cong k _ s t => congruent k s t
+def expandAtom {n : ℕ} (a : Atom n) : Syntax n :=
+  Atom.casesOn (motive := fun _ => Syntax n) a
+    Syntax.eq less (fun k _ s t => congruent k s t)
+
+theorem expandAtom_eq {n : ℕ} (s t : Term n) :
+    expandAtom (.eq s t) = .eq s t := rfl
+
+theorem expandAtom_lt {n : ℕ} (s t : Term n) :
+    expandAtom (.lt s t) = less s t := rfl
+
+theorem expandAtom_cong {n : ℕ} (k : ℕ) (hk : 0 < k) (s t : Term n) :
+    expandAtom (.cong k hk s t) = congruent k s t := rfl
+
+attribute [eqns expandAtom_eq expandAtom_lt expandAtom_cong] expandAtom
 
 theorem expandAtom_correct {n : ℕ} (a : Atom n) (ρ : Env n) :
     eval (expandAtom a) ρ ↔ a.eval ρ := by

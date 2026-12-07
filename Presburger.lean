@@ -60,6 +60,28 @@ inductive Term (n : ℕ) where
   | succ : Term n → Term n
   | add : Term n → Term n → Term n
 
+namespace Encoding
+
+/-- The 14-symbol prefix alphabet for encoding original formulas. -/
+inductive Token where
+  | zero | var | indexStep | indexEnd | succ | add
+  | eq | neg | conj | disj | imp | iff | ex | all
+  deriving DecidableEq, Repr
+
+/-- Unary de Bruijn index with an end token. -/
+def encodeIndex : ℕ → List Token
+  | 0 => [.indexEnd]
+  | i + 1 => .indexStep :: encodeIndex i
+
+/-- Prefix encoding of a term. -/
+def encodeTerm {n : ℕ} : Term n → List Token
+  | .zero => [.zero]
+  | .var i => .var :: encodeIndex i.val
+  | .succ t => .succ :: encodeTerm t
+  | .add s t => .add :: (encodeTerm s ++ encodeTerm t)
+
+end Encoding
+
 namespace Term
 
 def eval {n : ℕ} : Term n → Env n → ℕ
@@ -139,10 +161,10 @@ def symbolLength {n : ℕ} : Atom n → ℕ
   | .cong k _ s t => k + 2 + s.symbolLength + t.symbolLength
 
 def evalDecidable {n : ℕ} (a : Atom n) (ρ : Env n) : Decidable (a.eval ρ) :=
-  match a with
-  | .eq s t => inferInstanceAs (Decidable (s.eval ρ = t.eval ρ))
-  | .lt s t => inferInstanceAs (Decidable (s.eval ρ < t.eval ρ))
-  | .cong k _ s t => congruenceDecidable k (s.eval ρ) (t.eval ρ)
+  Atom.casesOn (motive := fun b => Decidable (b.eval ρ)) a
+    (fun s t => inferInstanceAs (Decidable (s.eval ρ = t.eval ρ)))
+    (fun s t => inferInstanceAs (Decidable (s.eval ρ < t.eval ρ)))
+    (fun k _ s t => congruenceDecidable k (s.eval ρ) (t.eval ρ))
 
 end Atom
 

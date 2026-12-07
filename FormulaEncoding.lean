@@ -20,21 +20,12 @@ set_option maxHeartbeats 4000000
 
 namespace YuTong.Presburger.Encoding
 
-inductive Token where
-  | zero | var | indexStep | indexEnd | succ | add
-  | eq | neg | conj | disj | imp | iff | ex | all
-  deriving DecidableEq, Repr
-
 def alphabet : List Token :=
   [.zero, .var, .indexStep, .indexEnd, .succ, .add,
    .eq, .neg, .conj, .disj, .imp, .iff, .ex, .all]
 
 theorem alphabet_complete (t : Token) : t ∈ alphabet := by
   cases t <;> decide
-
-def encodeIndex : ℕ → List Token
-  | 0 => [.indexEnd]
-  | i + 1 => .indexStep :: encodeIndex i
 
 def readIndex : List Token → Option (ℕ × List Token)
   | .indexEnd :: rest => some (0, rest)
@@ -48,12 +39,6 @@ theorem readIndex_encode (i : ℕ) (rest : List Token) :
   induction i with
   | zero => rfl
   | succ i ih => simp [encodeIndex, readIndex, ih]
-
-def encodeTerm {n : ℕ} : Term n → List Token
-  | .zero => [.zero]
-  | .var i => .var :: encodeIndex i.val
-  | .succ t => .succ :: encodeTerm t
-  | .add s t => .add :: (encodeTerm s ++ encodeTerm t)
 
 def termSize {n : ℕ} : Term n → ℕ
   | .zero => 1

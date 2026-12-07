@@ -37,11 +37,23 @@ structure Program where
   start : Fin states
   transition : Fin states → InputSymbol → Option Bool → Action states
 
-def scanInput (w : Word) : Nat → InputSymbol
-  | 0 => .leftEnd
-  | i+1 => match w[i]? with
-    | some t => .token t
-    | none => .rightEnd
+def scanInput (w : Word) (pos : Nat) : InputSymbol :=
+  Nat.casesOn (motive := fun _ => InputSymbol) pos InputSymbol.leftEnd
+    (fun i => Option.casesOn (motive := fun _ => InputSymbol) (w[i]?)
+      InputSymbol.rightEnd InputSymbol.token)
+
+/-- Input position zero reads the left endmarker. -/
+theorem scanInput_zero (w : Word) : scanInput w 0 = .leftEnd := rfl
+
+/-- A positive input position reads its token, or the right endmarker past the word. -/
+theorem scanInput_succ (w : Word) (i : Nat) :
+    scanInput w (i + 1) =
+      (match w[i]? with
+       | some t => InputSymbol.token t
+       | none => InputSymbol.rightEnd) := by
+  cases h : w[i]? <;> simp [scanInput, h]
+
+attribute [eqns scanInput_zero scanInput_succ] scanInput
 
 def shift (i : Nat) : Motion → Nat
   | .left => i-1
@@ -78,9 +90,19 @@ def tick (p : Program) (w : Word) (c : Config p.states) : Config p.states :=
   | .inr _ => c
   | .inl q => perform w c (p.transition q (scanInput w c.inputPos) (c.tape c.workPos))
 
-def after (p : Program) (w : Word) : Nat → Config p.states
-  | 0 => initial p
-  | k+1 => tick p w (after p w k)
+def after (p : Program) (w : Word) (k : Nat) : Config p.states :=
+  Nat.rec (motive := fun _ => Config p.states) (initial p)
+    (fun _ previous => tick p w previous) k
+
+/-- The initial configuration is the configuration at time zero. -/
+theorem after_zero (p : Program) (w : Word) :
+    after p w 0 = initial p := rfl
+
+/-- Advancing the clock by one executes one machine tick. -/
+theorem after_succ (p : Program) (w : Word) (k : Nat) :
+    after p w (k + 1) = tick p w (after p w k) := rfl
+
+attribute [eqns after_zero after_succ] after
 
 /-- The clock requirement singles out the first halt even though terminal states are absorbing. -/
 def Halts (p : Program) (w : Word) (b : Bool) (time space : Nat) : Prop :=
