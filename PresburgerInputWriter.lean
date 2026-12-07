@@ -218,7 +218,7 @@ theorem rewind_run (p : Tables) (w : TapeMachine.Word) (i : Nat) (hi : i ≤ w.l
   | zero =>
     intro time out h
     rw [Nat.add_zero,TapeMachine.after,h]
-    simp only [TapeMachine.tick,view,program,decode_rewind,TapeMachine.scanInput,
+    simp only [TapeMachine.tick,view,program,decode_rewind,TapeMachine.scanInput_zero,
       ite_true,TapeMachine.perform,TapeMachine.shift,min_eq_left (Nat.zero_le _),max_self,writing]
     exact blank_step_config (.inl (state p true 0)) 0 out (time+1)
   | succ i ih =>

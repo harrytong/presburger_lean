@@ -222,7 +222,7 @@ theorem rewind_run (p : Schedule) (pass : Fin (count p)) (w : TapeMachine.Word) 
   | zero =>
     intro time out h
     rw [Nat.add_zero,TapeMachine.after,h]
-    simp only [TapeMachine.tick,view,program,unpack_label p pass (span p) (Nat.lt_succ_self _),ite_eq_right (lt_irrefl (span p)),TapeMachine.scanInput,
+    simp only [TapeMachine.tick,view,program,unpack_label p pass (span p) (Nat.lt_succ_self _),ite_eq_right (lt_irrefl (span p)),TapeMachine.scanInput_zero,
       ite_true,TapeMachine.perform,TapeMachine.shift,min_eq_left (Nat.zero_le _),max_self,writing]
     exact blank_step_view (.inl (label p pass 0)) 0 out (time+1)
   | succ i ih =>
