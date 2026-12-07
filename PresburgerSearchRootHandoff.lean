@@ -91,10 +91,7 @@ theorem cross_field (w : TapeMachine.Word) (p g k cap : Nat) (m : Memory)
     (fit : p ≤ w.length+1) (space : g+k+1 ≤ cap) (gate : m g=none)
     (field : SearchCounter.Field m (g+1) (List.replicate k false)) :
     Route handoff w cap (.inl (2 : Fin 5)) (p+1) (g+k+1) m (.inl (2 : Fin 5)) p g m := by
-  have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := by
-    change (match w[p]? with
-      | some t => TapeMachine.InputSymbol.token t | none => .rightEnd) ≠ _
-    cases h : w[p]? <;> intro he <;> cases he
+  have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := succ_symbol w p
   have enter := move_step w m 2 3 (p+1) (g+k+1) p (g+k) cap .left .left
     (by
       change (if TapeMachine.scanInput w (p+1) = .leftEnd then

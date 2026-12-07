@@ -112,9 +112,8 @@ theorem symbol_read (pad : Bool) (w : TapeMachine.Word) (i : Nat) :
       cases i with
       | zero => rfl
       | succ j =>
-        change tailSymbol (match w[j]? with | some t => .token t | none => .rightEnd) =
-          (match (w.map mask)[j]? with | some t => .token t | none => .rightEnd)
-        rw [mask_lookup]
+        change tailSymbol (TapeMachine.scanInput w (j+1)) = TapeMachine.scanInput (w.map mask) (j+1)
+        rw [TapeMachine.scanInput_succ w j, TapeMachine.scanInput_succ (w.map mask) j, mask_lookup]
         cases w[j]? <;> rfl
 
 theorem geometry (pad : Bool) (w : TapeMachine.Word) (i : Nat) (di : TapeMachine.Motion) :

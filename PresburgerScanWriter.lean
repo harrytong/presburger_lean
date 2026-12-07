@@ -193,16 +193,11 @@ def finished (pos : Nat) (out : List Bool) (time : Nat) : TapeMachine.Config 57 
 
 theorem scan_suffix (pre w : TapeMachine.Word) : TapeMachine.scanInput (pre++w) (pre.length+1) =
     match w with | [] => .rightEnd | t::_ => .token t := by
-  let readSymbol : Option Encoding.Token → TapeMachine.InputSymbol := fun token =>
-    match token with
-    | some t => .token t
-    | none => .rightEnd
   have h : (pre++w)[pre.length]? = w[0]? := by
     induction pre with
     | nil => rfl
     | cons t pre ih => exact ih
-  change readSymbol ((pre++w)[pre.length]?) = _
-  exact (congrArg readSymbol h).trans (by cases w <;> rfl)
+  cases w <;> rw [TapeMachine.scanInput_succ, h] <;> simp
 
 theorem emit_suffix (a : TapeMachine.InputSymbol) (w : TapeMachine.Word) : ∀ (pre : TapeMachine.Word) (time : Nat) (out : List Bool),
     TapeMachine.after (program a) (pre++w) time = live 0 (pre.length+1) out time →

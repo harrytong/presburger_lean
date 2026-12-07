@@ -437,9 +437,7 @@ theorem rewind_clean (w : TapeMachine.Word) (p : Nat) (fit : p ≤ w.length+1) :
   induction p with
   | zero => exact halt_here 6 0 0 _ true rfl
   | succ p ih =>
-    have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := by
-      change (match w[p]? with | some t => TapeMachine.InputSymbol.token t | none => .rightEnd) ≠ _
-      cases w[p]? <;> intro e <;> cases e
+    have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := succ_symbol w p
     have step := preserve (w:=w) 6 6 (p+1) 0 p 0 (frameTape []) .left .stay (ite_eq_right away)
       rfl rfl (by omega) (by omega)
     exact FrameStack.follow step (ih (by omega))

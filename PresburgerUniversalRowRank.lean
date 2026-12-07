@@ -255,9 +255,7 @@ theorem rewind_input (w : TapeMachine.Word) (m : Memory) (x tm pk pos : Nat)
   | succ i ih =>
     have act : rankCode (pc 49) (TapeMachine.scanInput w (i+1)) (m x) =
         .move (pc 49) (m x) .left .stay := by
-      change rankCode (pc 49) (match w[i]? with
-        | some t => TapeMachine.InputSymbol.token t
-        | none => TapeMachine.InputSymbol.rightEnd) (m x) = _
+      rw [TapeMachine.scanInput_succ]
       cases w[i]? <;> rfl
     have step := quiet w m (pc 49) (pc 49) (i+1) i x x tm pk .left .stay act rfl rfl (by omega) room
     have rest := ih (tm+1) (by omega)

@@ -215,9 +215,7 @@ theorem scan_view (w : TapeMachine.Word) (i : Nat) :
   cases i with
   | zero => rfl
   | succ j =>
-    change symbolView (match w[j]? with | some t => .token t | none => .rightEnd) =
-      (match (wordView w)[j]? with | some t => .token t | none => .rightEnd)
-    rw [lookup_view]
+    rw [TapeMachine.scanInput_succ w j, TapeMachine.scanInput_succ (wordView w) j, lookup_view]
     cases w[j]? <;> rfl
 
 theorem tick_view (w : TapeMachine.Word) (c : TapeMachine.Config 8) :

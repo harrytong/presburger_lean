@@ -207,8 +207,7 @@ theorem run_pass (p : Tables) (pass : Bool) (w : TapeMachine.Word) (time : Nat) 
   simpa only [bs,block,emitted,stream,List.nil_append,List.append_assoc,bits_append] using last
 
 theorem succ_symbol (w : TapeMachine.Word) (i : Nat) : TapeMachine.scanInput w (i+1) ≠ .leftEnd := by
-  change (match w[i]? with
-    | some t => TapeMachine.InputSymbol.token t | none => TapeMachine.InputSymbol.rightEnd) ≠ _
+  rw [TapeMachine.scanInput_succ]
   cases h : w[i]? <;> intro he <;> cases he
 
 theorem rewind_run (p : Tables) (w : TapeMachine.Word) (i : Nat) (hi : i ≤ w.length) :

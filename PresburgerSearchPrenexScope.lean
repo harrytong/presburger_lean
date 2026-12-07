@@ -221,9 +221,7 @@ theorem return_home (w : TapeMachine.Word) (cap p : Nat) (fit : p ≤ w.length+1
   induction p with
   | zero => exact stop_now w cap 6 0 0 blank true rfl (fun _ => ⟨rfl,rfl,rfl⟩)
   | succ p ih =>
-    have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := by
-      change (match w[p]? with | some t => TapeMachine.InputSymbol.token t | none => .rightEnd) ≠ _
-      cases e : w[p]? <;> intro he <;> cases he
+    have away : TapeMachine.scanInput w (p+1) ≠ .leftEnd := succ_symbol w p
     refine take_step w cap 6 6 (p+1) 0 p 0 blank blank (blank 0) .left .stay true
       ?_ rfl rfl (by omega) space (SearchCounter.put_read _ _) (ih (by omega))
     exact ite_eq_right away
