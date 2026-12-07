@@ -1,5 +1,7 @@
-import OriginalLanguage
-import YasuharaIteration
+module
+
+public import OriginalLanguage
+public import YasuharaIteration
 
 /-!
 # Historical preprocessing for Yasuhara's nine steps
@@ -10,6 +12,8 @@ positive DNF by Step 1. Negations may occur in the existential prefix, as in
 the book's not-exists-not convention. Equivalence is in the standard Nat
 model; internal Ps derivations and computability classification are separate.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

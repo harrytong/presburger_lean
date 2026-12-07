@@ -1,5 +1,7 @@
-import PsCertificateEncoding
-import ScopedSyntaxComputability
+module
+
+public import PsCertificateEncoding
+public import ScopedSyntaxComputability
 
 /-!
 Primitive-recursive operations used by the existing Ps certificate checker.
@@ -9,6 +11,9 @@ Axiom construction, side-condition checking, and whole-tree traversal are
 not classified here. No full-checker computability hypothesis is assumed.
 Awaiting local Lean compilation and kernel axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000

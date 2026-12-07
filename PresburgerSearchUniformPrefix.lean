@@ -1,6 +1,11 @@
-import PresburgerSearchQuantifierPrefix
+module
+
+public import PresburgerSearchQuantifierPrefix
 
 /-! Input-driven search for nonempty maximal quantifier prefixes. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

@@ -1,7 +1,12 @@
-import PresburgerSearchMatrixJoin
+module
+
+public import PresburgerSearchMatrixJoin
 
 /-! Converter matrix equations with the same token headers used by the
 physical traversal. The child matrices can have arbitrary quantifier prefixes. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

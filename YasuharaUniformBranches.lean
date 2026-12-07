@@ -1,11 +1,16 @@
-import YasuharaUniformStep9
-import YasuharaIterationBranches
+module
+
+public import YasuharaUniformStep9
+public import YasuharaIterationBranches
 
 /-!
 Scope-uniform local branches of the existing iteration driver. Raw token sums
 retain the old numeric representation and exact done/reduced distinction.
 Recursive traversal and iteration are separate checkpoints.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

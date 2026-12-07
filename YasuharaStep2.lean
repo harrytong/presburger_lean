@@ -1,4 +1,6 @@
-import YasuharaStep1
+module
+
+public import YasuharaStep1
 
 /-!
 # Explicit Yasuhara Step 2 (pp. 289–290, Exercises 14.25–14.29)
@@ -11,6 +13,8 @@ No elimination algorithm is called. Paper.linearize is reused as the existing
 structural term collector, with its already proved evaluation equation.
 Semantic correctness only; no Ps derivation or computability classification.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 2048

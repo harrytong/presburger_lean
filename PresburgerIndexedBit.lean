@@ -1,8 +1,13 @@
-import PresburgerClosedRun
+module
+
+public import PresburgerClosedRun
 
 /-! Compute a mask from a variable cell number. A binary digit extends the
 index by j = 2*i + digit and the mask by squaring and optional doubling.
 A single recursive occurrence checks both halves of a block of digits. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,8 +1,13 @@
-import PresburgerLevelWriter
+module
+
+public import PresburgerLevelWriter
 
 /-! Uniform finite-control writers for recursive mask and address queries.
 The first input pass emits a fixed opening and one composition layer per token.
 The remaining arithmetic template is generated at the two-level capacity offset. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

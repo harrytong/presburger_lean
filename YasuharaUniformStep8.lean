@@ -1,10 +1,15 @@
-import YasuharaUniformStep7
-import YasuharaStep8Computability
+module
+
+public import YasuharaUniformStep7
+public import YasuharaStep8Computability
 
 /-!
 Uniform Step 8 constructs the exact positive-expression token stream.
 The existing expression, QF and Formula codes coincide on these outputs.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

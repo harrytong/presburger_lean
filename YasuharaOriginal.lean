@@ -1,5 +1,7 @@
-import OriginalLanguage
-import YasuharaIteration
+module
+
+public import OriginalLanguage
+public import YasuharaIteration
 
 /-!
 # Original-language interface for the explicit Yasuhara route
@@ -11,6 +13,8 @@ language preserves truth but can reintroduce abbreviation quantifiers.
 Universal closure supplies validity decisions for open original formulas.
 No checker or complete eliminator from the alternative route is called.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

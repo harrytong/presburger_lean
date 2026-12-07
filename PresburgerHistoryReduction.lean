@@ -1,7 +1,12 @@
-import PresburgerTableauHistory
+module
+
+public import PresburgerTableauHistory
 
 /-! Exact-length reductions for the bounded acceptance language of a fixed program.
 The time of the machine which writes the reduction is a separate question. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

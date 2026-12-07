@@ -1,4 +1,6 @@
-import YasuharaEnvironmentComputability
+module
+
+public import YasuharaEnvironmentComputability
 
 /-!
 Uniform renaming primitives for the existing historical prenex preprocessing.
@@ -6,6 +8,9 @@ Finite maps are lists in source-index order. Validation checks every image,
 including unused variables. Term/atom encodings and original transformations
 are unchanged. QF and Prenex recursive traversal remain separate checkpoints.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

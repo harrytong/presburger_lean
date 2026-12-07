@@ -1,7 +1,12 @@
-import PresburgerUniversalDispatch
+module
+
+public import PresburgerUniversalDispatch
 
 /-! Sense both symbols on the physical marked tape and select a dispatch
 continuation using the saved finite register at the work marker. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

@@ -1,9 +1,14 @@
-import PresburgerSearchIndexWriter
+module
+
+public import PresburgerSearchIndexWriter
 
 /-! Binder rows from a source-token offset. Scanning a prefix backwards counts
 complete subexpressions. A unary binder encloses the cut exactly when its body
 has not supplied a complete expression. Unary index tokens participate in the
 grammar and contribute no slots to the compact prefix. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

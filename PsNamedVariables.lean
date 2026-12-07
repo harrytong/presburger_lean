@@ -1,4 +1,6 @@
-import PsProofCalculus
+module
+
+public import PsProofCalculus
 
 /-!
 Named-variable foundations for Yasuhara pp. 199-210.
@@ -7,6 +9,9 @@ The standard-model semantics is independent of the scoped translation.
 This module does not yet translate Hilbert derivations in either direction.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

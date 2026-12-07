@@ -1,4 +1,6 @@
-import PsReificationCoherence
+module
+
+public import PsReificationCoherence
 
 /-!
 Reverse translation of finite scoped Hilbert derivations.
@@ -9,6 +11,9 @@ existing total toScoped map require a left inverse, available at positive scopes
 Named Ps arithmetic-axiom correspondence and Ps completeness remain open.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

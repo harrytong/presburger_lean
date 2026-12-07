@@ -1,6 +1,11 @@
-import PresburgerSearchUniformPrefix
+module
+
+public import PresburgerSearchUniformPrefix
 
 /-! Physical preparation of geometrically sized fields for a closed prenex input. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

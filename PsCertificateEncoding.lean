@@ -1,5 +1,7 @@
-import PsProofCertificates
-import ComputabilityFoundation
+module
+
+public import PsProofCertificates
+public import ComputabilityFoundation
 
 /-!
 Explicit natural-number codes for finite Ps certificates. Syntax fields use
@@ -9,6 +11,9 @@ This module proves correspondence with the existing calculus, not completeness
 for arithmetic truth. Computable/Primrec classification of the whole checker
 and complexity bounds remain separate obligations. Awaiting local Lean audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

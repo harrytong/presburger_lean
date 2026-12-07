@@ -1,4 +1,6 @@
-import PsStep8Derivations
+module
+
+public import PsStep8Derivations
 
 /-!
 Completeness of the original Ps calculus for standard natural-number arithmetic.
@@ -6,6 +8,8 @@ The forward construction takes the historical preprocessing and nine-step route.
 After reduction to a true closed positive DNF, its finite syntactic proof and
 the Ps proof of the reduction yield a proof of the input sentence.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

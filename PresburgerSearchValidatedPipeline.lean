@@ -1,7 +1,12 @@
-import PresburgerSearchGeneralScope
+module
+
+public import PresburgerSearchGeneralScope
 
 /-! Restore and hand off from closed-formula validation. A bidirectional
 preprocessor may use scratch before delivering a marked compact input. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

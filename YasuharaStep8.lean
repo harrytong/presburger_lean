@@ -1,4 +1,6 @@
-import YasuharaStep7
+module
+
+public import YasuharaStep7
 
 /-!
 # Explicit Yasuhara Step 8 (pp. 292–293)
@@ -9,6 +11,8 @@ Output is a positive Boolean expression over the remaining variables.
 The base arithmetic Step 8 lemma is reused; no complete eliminator is invoked.
 DNF reconstruction, context replacement, and iteration remain separate stages.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

@@ -1,4 +1,6 @@
-import ScopedSyntaxComputability
+module
+
+public import ScopedSyntaxComputability
 
 /-!
 An injective token encoding for the complete working Formula language,
@@ -6,6 +8,8 @@ and primitive recursiveness of the original-to-core translation on codes.
  This module does not assume a
 Primcodable Formula instance or prove computability of the full solver.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

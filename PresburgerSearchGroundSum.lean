@@ -1,6 +1,11 @@
-import PresburgerSearchSuccessor
+module
+
+public import PresburgerSearchSuccessor
 
 /-! Evaluate closed additive terms from the original prefix syntax into a binary accumulator. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

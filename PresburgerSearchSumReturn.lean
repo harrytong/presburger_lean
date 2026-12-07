@@ -1,6 +1,11 @@
-import PresburgerSearchVariablePair
+module
+
+public import PresburgerSearchVariablePair
 
 /-! Gather the second lane into the original accumulator, erasing the operand workspace. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

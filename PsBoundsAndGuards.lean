@@ -1,4 +1,8 @@
-import PsStep3Derivations
+module
+
+public import PsStep3Derivations
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

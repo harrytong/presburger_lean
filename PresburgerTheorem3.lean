@@ -1,8 +1,13 @@
-import PresburgerUniversalRun
+module
+
+public import PresburgerUniversalRun
 
 /-! The full-run estimate fits strictly inside the deadline used by the
 diagonal reduction. The last declaration has the original model-specific
 Theorem 3 statement and takes no hardness or simulation hypothesis. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

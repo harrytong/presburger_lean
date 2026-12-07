@@ -1,4 +1,6 @@
-import UniformLinearization
+module
+
+public import UniformLinearization
 
 /-!
 Uniform primitive recursiveness of encoded Paper.toDNF.
@@ -6,6 +8,9 @@ Scope, input tokens, and polarity are data. Encoded clauses retain all guards,
 bounds, coefficients, remainders, and ordering of the existing algorithm.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

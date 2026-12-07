@@ -1,4 +1,6 @@
-import PsArithmeticAxioms
+module
+
+public import PsArithmeticAxioms
 
 /-!
 Logical semantic foundations for the existing additive syntax.
@@ -7,6 +9,9 @@ transcription of Yasuhara's logical axioms or a definition of Ps derivability.
 In particular, Entails is semantic consequence, not a syntactic proof relation.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

@@ -1,10 +1,15 @@
-import CoreTranslationComputability
+module
+
+public import CoreTranslationComputability
 
 /-!
 Full core parser and decoder computability, including order, congruence,
 truth, and falsity. The finite table tracks both suffixes and scope budgets.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

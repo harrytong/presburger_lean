@@ -1,10 +1,15 @@
-import PsOrderDerivations
+module
+
+public import PsOrderDerivations
 
 /-!
 Internal Ps derivations for the original shared-witness congruence abbreviation.
 All arithmetic reasoning below constructs proofs in PsCalculus.Provable.
 Neither standard-Nat correctness nor a completeness principle supplies a proof.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

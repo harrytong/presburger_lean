@@ -1,10 +1,14 @@
-import PsCertificateSearchCosts
+module
+
+public import PsCertificateSearchCosts
 
 /-! Structural cost semantics for the original numeric verifier. A unit is an
 entry to Numeric.parse or to the typed proof checker. Guards and field
 operations keep their original semantics. Reading a large Nat, expanding a
 formula, comparing annotations and canonical re-encoding have separate costs.
 Counters describe the specified evaluation order, not compiled allocation. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

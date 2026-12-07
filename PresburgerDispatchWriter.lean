@@ -1,8 +1,13 @@
-import PresburgerRowWriter
+module
+
+public import PresburgerRowWriter
 
 /-! A finite list of block passes compiled to one machine. The pass index counts
 down. Each nonfinal pass rewinds to the left marker before the next pass writes.
 The specialization emits the complete one-tick formula at a fixed level. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

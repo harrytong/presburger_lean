@@ -1,11 +1,16 @@
-import YasuharaUniformBranches
-import YasuharaBoundedTraversal
+module
+
+public import YasuharaUniformBranches
+public import YasuharaBoundedTraversal
 
 /-!
 Joint fuel/scope classification of the existing left-first Yasuhara traversal.
 A finite scope-and-suffix table implements recursive descent. Typed correctness
 is exact at every fuel, including failure. This is one advance, not finish.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

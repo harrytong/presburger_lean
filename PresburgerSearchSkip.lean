@@ -1,8 +1,13 @@
-import PresburgerSearchCompare
+module
+
+public import PresburgerSearchCompare
 
 /-! Navigate original prefix syntax with the input head. A temporary mark
 at the work guard delimits a unary counter represented by head distance.
 The scanner consumes one complete encoding and restores the guard. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

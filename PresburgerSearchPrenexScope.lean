@@ -1,6 +1,11 @@
-import PresburgerSearchPrenexShape
+module
+
+public import PresburgerSearchPrenexShape
 
 /-! A restoring variable-scope pass for input with a prenex quantifier prefix. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

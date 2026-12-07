@@ -1,4 +1,6 @@
-import AtomicDNFComputability
+module
+
+public import AtomicDNFComputability
 
 /-!
 Primitive recursiveness of the unchanged Paper.toDNF function.
@@ -6,6 +8,9 @@ A finite suffix table evaluates both polarities of an encoded QF formula.
 Exact agreement with Paper.toDNF transfers computability to the existing code.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

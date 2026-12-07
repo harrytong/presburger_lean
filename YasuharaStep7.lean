@@ -1,4 +1,6 @@
-import YasuharaStep6
+module
+
+public import YasuharaStep6
 
 /-!
 # Explicit Yasuhara Step 7 (p. 292)
@@ -10,6 +12,8 @@ residue refinement of the book's compressed change of variable, not a claim
 that unrestricted renaming is sound or that a single minimal period is used.
 No existential is eliminated here and no complete eliminator is invoked.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

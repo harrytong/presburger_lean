@@ -1,4 +1,6 @@
-import PsOpenArithmetic
+module
+
+public import PsOpenArithmetic
 
 /-!
 Executable finite proof-certificate checking for the original PsTheory.
@@ -8,6 +10,9 @@ This stage does not establish a numeric encoding or a Computable/Primrec
 classification of the checker, and it does not prove Ps completeness.
 Lean compilation and kernel axiom inspection await the local verifier.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

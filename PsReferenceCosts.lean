@@ -1,9 +1,13 @@
-import PsAddressReadout
+module
+
+public import PsAddressReadout
 
 /-! Reference operations in the list-based expansion builder. A read inspects
 one input stack slot, a push constructs one output stack slot, and a link is
 one child-address field in a new heap cell. The unexamined stack tail is shared.
 Term payloads at equality leaves are outside this reference count. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

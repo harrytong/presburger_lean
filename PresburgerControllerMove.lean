@@ -1,7 +1,12 @@
-import PresburgerControllerHalt
+module
+
+public import PresburgerControllerHalt
 
 /-! Returning control from a physical service on its last clocked tick, and
 the work-tape half of a moving instruction on the marked split tape. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

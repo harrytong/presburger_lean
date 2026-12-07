@@ -1,4 +1,6 @@
-import PsNamedCalculus
+module
+
+public import PsNamedCalculus
 
 /-!
 Structural selective replacement of free variable occurrences, following the
@@ -8,6 +10,9 @@ theorem constructs such a context and thereby proves coverage by the checked
 named equality scheme. Zero selected occurrences are also permitted.
 Local Lean compilation and kernel inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

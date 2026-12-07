@@ -1,10 +1,15 @@
-import YasuharaLiteralComputability
+module
+
+public import YasuharaLiteralComputability
 
 /-!
 Scope-uniform processing of the exact Yasuhara literal replacement on token
 fields. Numeric output codes retain the existing positive-DNF encoding.
 The new numeric input wrapper explicitly requires canonical raw field codes.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

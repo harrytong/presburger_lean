@@ -1,4 +1,6 @@
-import YasuharaPrenexRenaming
+module
+
+public import YasuharaPrenexRenaming
 
 /-!
 Consolidated historical Yasuhara preprocessing and decision integration.
@@ -6,6 +8,9 @@ All transformations are compared with the original definitions, not merely
 with a semantically equivalent normalizer. Ps derivations and complexity
 are deliberately outside this module.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

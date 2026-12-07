@@ -1,8 +1,13 @@
-import PresburgerWorkMove
+module
+
+public import PresburgerWorkMove
 
 /-! Input observations and head motion for a fixed read-only word. The scan
 compiler spends one predecessor binder per input token. The joint formula
 checks the input observation and both tape-head updates for a specified move. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,4 +1,6 @@
-import UniformElimination
+module
+
+public import UniformElimination
 
 /-!
 Uniform recursion over the full core formula language. The transducer produces
@@ -7,6 +9,9 @@ A finite table over scopes and input suffixes proves uniform primitive
 recursiveness; it does not bound the sizes of intermediate QF outputs.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

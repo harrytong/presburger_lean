@@ -1,7 +1,12 @@
-import PresburgerSearchStage
+module
+
+public import PresburgerSearchStage
 
 /-! Compare the two words on a staged row, erase that scratch row, and
 return the verdict at the original operand delimiter on the original tape. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,4 +1,6 @@
-import Presburger
+module
+
+public import Presburger
 
 /-!
 The original equality-only language of Yu Tong's essay, pp. 1–2.
@@ -12,6 +14,8 @@ Turing-machine computability theorem.
 
 
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 2048

@@ -1,6 +1,11 @@
-import PresburgerSearchSumReturn
+module
+
+public import PresburgerSearchSumReturn
 
 /-! Add an indexed variable to an occupied accumulator and reuse the same field at the next token. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

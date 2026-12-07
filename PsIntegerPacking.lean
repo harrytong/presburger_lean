@@ -1,8 +1,12 @@
-import PsProofWordCosts
+module
+
+public import PsProofWordCosts
 
 /-! Arithmetic size and square counts for the project's existing list packing.
 A square is a single natural-number multiplication with equal operands.
 This measure records neither a machine multiplication algorithm nor elapsed time. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

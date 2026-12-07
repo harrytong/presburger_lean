@@ -1,6 +1,11 @@
-import PresburgerSearchEarlierRow
+module
+
+public import PresburgerSearchEarlierRow
 
 /-! Operational correctness of the backward pass on an arbitrary token prefix. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

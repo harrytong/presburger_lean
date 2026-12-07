@@ -1,7 +1,12 @@
-import PresburgerMarkerMove
+module
+
+public import PresburgerMarkerMove
 
 /-! Write interleaved payload cells directly from blank tape. Slot zero is
 the input marker. The final two transitions paint the work marker and halt. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 4000000

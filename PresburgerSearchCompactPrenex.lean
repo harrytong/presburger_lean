@@ -1,7 +1,12 @@
-import PresburgerSearchPrenexReduction
+module
+
+public import PresburgerSearchPrenexReduction
 
 /-! Compile local truth requirements before moving quantifiers. Each recursive
 operand occurs once. Natural zero represents true and one can represent false. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

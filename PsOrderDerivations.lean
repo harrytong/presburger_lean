@@ -1,10 +1,15 @@
-import PsDerivations
+module
+
+public import PsDerivations
 
 /-!
 Syntactic Ps proofs for additive normalization and strict-order processing.
 The original strict-order abbreviation is retained, including its witness binder.
 No semantic truth-to-proof oracle or completeness theorem is used.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

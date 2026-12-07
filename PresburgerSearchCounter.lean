@@ -1,8 +1,13 @@
-import PresburgerWitnessBits
-import PresburgerMachineModel
+module
+
+public import PresburgerWitnessBits
+public import PresburgerMachineModel
 
 /-! A fixed-width binary counter for the quantified search. The low bit
 is the cell after a blank left delimiter. A second blank ends the field. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 3000000

@@ -1,8 +1,13 @@
-import PresburgerIndexedBit
+module
+
+public import PresburgerIndexedBit
 
 /-! Row-major access to a finite rectangular tableau. Row and column counts
 are arguments of the formula. The coordinate guards apply before reading
 the packed bit or symbol, including on an empty rectangle. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

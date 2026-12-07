@@ -1,8 +1,12 @@
-import PsIntegerPacking
+module
+
+public import PsIntegerPacking
 
 /-! Bit-pair products in rectangular binary schoolbook multiplication for Ps list packing.
 The empty bit word represents zero. The charge counts one Boolean product for each position
 in the rectangle, including zero digits. Shifts, additions and conversions have no charge. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

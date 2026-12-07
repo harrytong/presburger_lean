@@ -1,8 +1,12 @@
-import PresburgerWrittenInput
+module
+
+public import PresburgerWrittenInput
 
 /-! Store the encoded decider input and its mutable work cells on the same
 physical tape. The step relation below is a macro semantics: its input read
 and work update can address different tape cells in one logical step. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

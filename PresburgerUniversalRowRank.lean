@@ -1,7 +1,12 @@
-import PresburgerUniversalRowSeek
+module
+
+public import PresburgerUniversalRowSeek
 
 /-! Build the unary row counter from the original code's unary state field.
 The two previously sensed symbols select a finite entry state. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

@@ -1,9 +1,13 @@
-import PsPackingBitProducts
+module
+
+public import PsPackingBitProducts
 
 /-! Serial schoolbook multiplication. A row combines one multiplier bit with every
 multiplicand bit. Each interior cell forms a bit product and passes one carry to
 the next cell. The first row starts with an empty accumulator and emits its partial
 product directly. Counts model bit products and full-adder calls. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

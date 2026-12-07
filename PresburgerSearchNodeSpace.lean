@@ -1,6 +1,11 @@
-import PresburgerSearchCompactPrenex
+module
+
+public import PresburgerSearchCompactPrenex
 
 /-! Size candidate fields by syntax nodes while scanning the full unary-indexed word. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

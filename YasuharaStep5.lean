@@ -1,4 +1,6 @@
-import YasuharaStep4
+module
+
+public import YasuharaStep4
 
 /-!
 # Explicit Yasuhara Step 5 (p. 291, Exercise 14.33)
@@ -10,6 +12,8 @@ The remaining guarded branches contain one to three optional constraints.
 Rendering constructs an actual Formula, with exactly one existential for each
 pending branch. No missing-constraint solving or quantifier elimination is done.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

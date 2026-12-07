@@ -1,9 +1,14 @@
-import PresburgerSearchValidatedPipeline
+module
+
+public import PresburgerSearchValidatedPipeline
 
 /-! A local matrix writer. A prepared rank table has one four-cell slot
 per target binder, innermost first. A true header marks a source binder in
 scope. The writer consumes one source index step per true header it skips,
 but emits one target step per slot. Traversed headers are disposable. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

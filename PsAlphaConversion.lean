@@ -1,4 +1,6 @@
-import PsScopedReification
+module
+
+public import PsScopedReification
 
 /-!
 Syntactic alpha-conversion for the named Hilbert calculus.
@@ -9,6 +11,9 @@ No semantic completeness principle or additional logical axiom is introduced.
 Whole-proof reverse translation and reification normalization remain open.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

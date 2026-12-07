@@ -1,10 +1,15 @@
-import YasuharaUniformStep5
-import YasuharaStep6Computability
+module
+
+public import YasuharaUniformStep5
+public import YasuharaStep6Computability
 
 /-!
 Scope-uniform processing of all Step 6 missing-constraint cases.
 The original finite congruence test, exact syntax and branch order are retained.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

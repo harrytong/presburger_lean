@@ -1,4 +1,6 @@
-import UniformScopeComputability
+module
+
+public import UniformScopeComputability
 
 /-!
 Linearization with fuel, variable scope, and input tokens all varying.
@@ -6,6 +8,9 @@ The result carries a coefficient and remainder-term tokens, rather than a
 scope-indexed output type. Exact agreement with Paper.linearize is proved.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

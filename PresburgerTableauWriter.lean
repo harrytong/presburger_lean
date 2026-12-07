@@ -1,8 +1,13 @@
-import PresburgerAddressWriter
+module
+
+public import PresburgerAddressWriter
 
 /-! Uniform tape writers for rectangular cells, register fields and full row readings.
 A fragment can be scheduled before an arbitrary continuation. Literal prefixes use
 the next scheduled pass. Only the arithmetic and indexed queries add rewinds. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

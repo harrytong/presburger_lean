@@ -1,8 +1,13 @@
-import PresburgerSearchBinder
+module
+
+public import PresburgerSearchBinder
 
 /-! Allocate the next active binder field on the same tape. Each old digit
 is temporarily made blank and retained in finite control while two zero
 digits are appended beyond the shared delimiter. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

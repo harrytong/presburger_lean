@@ -1,7 +1,12 @@
-import PresburgerSearchWholeWord
+module
+
+public import PresburgerSearchWholeWord
 
 /-! Produce the contiguous bits of the compact search word from a blank tape.
 The right-to-left input pass preserves the prefix and its output cursor. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

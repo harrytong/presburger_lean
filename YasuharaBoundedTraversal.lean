@@ -1,10 +1,15 @@
-import YasuharaIterationBranches
+module
+
+public import YasuharaIterationBranches
 
 /-!
 Fuel-bounded, left-first traversal of the existing Yasuhara iteration driver.
 At each fixed fuel and scope the traversal is primitive recursive. Sufficient
 fuel gives exact erasure of advance. No uniform-in-fuel claim is made here.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

@@ -1,4 +1,6 @@
-import UniformFormulaParser
+module
+
+public import UniformFormulaParser
 
 /-!
 Canonical syntax validation: full input consumption, re-encoding equality,
@@ -7,6 +9,8 @@ Numeric validation additionally checks the canonical natural-number encoding.
 This is syntax validation, not a computability proof for the truth checker.
 Draft awaiting Lean compilation.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

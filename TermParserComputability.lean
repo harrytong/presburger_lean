@@ -1,4 +1,6 @@
-import IndexParserComputability
+module
+
+public import IndexParserComputability
 
 /-!
 Stage 3a: exact token-valued term parsing, and primitive recursiveness for
@@ -7,6 +9,8 @@ inputs is not proved here. No Primcodable instance for Term is assumed.
 The auxiliary parser is proved equal to the encoded output of parseTerm on
 every input, including malformed input. This draft awaits compilation.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

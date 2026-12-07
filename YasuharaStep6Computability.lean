@@ -1,11 +1,16 @@
-import YasuharaStep5Computability
-import YasuharaStep6
+module
+
+public import YasuharaStep5Computability
+public import YasuharaStep6
 
 /-!
 Primitive recursiveness of the original Step 6 at each fixed finite scope.
 The finite congruence test is reused. All eight presence cases, including
 arbitrary empty bodies, retain the original data and branch ordering.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

@@ -1,6 +1,11 @@
-import PresburgerSearchOpenTerm
+module
+
+public import PresburgerSearchOpenTerm
 
 /-! Locate the term separator from the live accumulator width, then reclaim it. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

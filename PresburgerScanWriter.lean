@@ -1,7 +1,12 @@
-import PresburgerHistoryReduction
+module
+
+public import PresburgerHistoryReduction
 
 /-! A finite-control writer for the input-observation subformula of the history
 reduction. It consumes the source word itself, including both endmarkers. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

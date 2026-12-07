@@ -1,4 +1,6 @@
-import PsCheckerPrimitives
+module
+
+public import PsCheckerPrimitives
 
 /-!
 Primitive-recursive abbreviation expansion and P8 occurrence checking.
@@ -7,6 +9,9 @@ It computes the exact original functions, not semantic substitutes.
 Full axiom construction and certificate traversal remain separate obligations.
 Awaiting local Lean compilation and kernel axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

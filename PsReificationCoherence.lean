@@ -1,4 +1,6 @@
-import PsAlphaConversion
+module
+
+public import PsAlphaConversion
 
 /-!
 Syntactic coherence of fresh-name reification.
@@ -8,6 +10,9 @@ The final rules transport named mp and ug across reification choices.
 Whole-proof reverse translation and arithmetic-axiom correspondence remain open.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

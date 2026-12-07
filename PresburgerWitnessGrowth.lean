@@ -1,7 +1,12 @@
-import PresburgerWitnessBoundary
+module
+
+public import PresburgerWitnessBoundary
 
 /-! A coefficient bound, a constant bound, and a common multiple of all
 positive moduli for every intermediate signed matrix of the boundary route. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

@@ -1,6 +1,11 @@
-import PresburgerSearchOpenSum
+module
+
+public import PresburgerSearchOpenSum
 
 /-! Two independent source indices share one reusable operand slot. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

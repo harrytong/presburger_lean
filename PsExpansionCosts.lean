@@ -1,10 +1,14 @@
-import PsComparisonCosts
+module
+
+public import PsComparisonCosts
 
 /-! Two structural representations of abbreviation expansion. In the unfolded
 tree each formula constructor occurrence is counted, with existing terms as
 payloads. The straight-line program emits one primitive formula node per
 construction instruction. Stack permutations and copies operate on references.
 Its denotation interprets each reference by its original scoped formula. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 16000000

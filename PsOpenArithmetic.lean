@@ -1,4 +1,6 @@
-import PsNamedArithmetic
+module
+
+public import PsNamedArithmetic
 
 /-!
 Derive the open additive Ps schemes from the original universally closed
@@ -7,6 +9,9 @@ identities; proof transport replaces theory leaves by finite derivations.
 No semantic truth-to-proof rule or completeness assumption is introduced.
 Lean compilation and kernel axiom inspection await the local verifier.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

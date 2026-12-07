@@ -1,9 +1,14 @@
-import PresburgerMachineModel
+module
+
+public import PresburgerMachineModel
 
 /-! Short multiplication and remainder formulas for the lower-bound construction.
 The helper bounds its first factor alone. This lets a remainder witness use an
 arbitrarily large quotient. The universal selector shares one recursive formula
 among four digit products. All lengths use the project's unary-index token word. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

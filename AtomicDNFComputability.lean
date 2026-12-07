@@ -1,10 +1,15 @@
-import LinearizationComputability
+module
+
+public import LinearizationComputability
 
 /-!
 Computable representations of atoms, QF formulas, guards, and clauses;
 computability of comparison normalization, clause conjunction, and atomDNF.
  Full toDNF recursion remains separate.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

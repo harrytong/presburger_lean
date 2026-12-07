@@ -1,8 +1,13 @@
-import PresburgerSearchPrefixWriter
+module
+
+public import PresburgerSearchPrefixWriter
 
 /-! Physical production of the complete compact word for a closed equality
 or one binder over an equality. Two input passes reuse a forward work head.
 The atom-copy lemma also covers arbitrary open terms under a doubled index map. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

@@ -1,4 +1,6 @@
-import YasuharaValidityComputability
+module
+
+public import YasuharaValidityComputability
 
 /-!
 Evaluation at represented open environments through the explicit Yasuhara route.
@@ -7,6 +9,9 @@ one entry per free index. Raw additive-term evaluation is a right-to-left token
 fold; it is used only on validated, encoded output terms. No alternative
 eliminator or truth checker is invoked.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

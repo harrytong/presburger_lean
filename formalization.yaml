@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Presburger arithmetic by Yasuhara's method, with tape-machine complexity bounds
+  description: >-
+    Four theorems from Yu Tong's essay concern truth in the natural numbers.
+    The first proves correctness of a Boolean checker for closed elementary
+    formulas. The second gives a primitive recursive function accepting precisely
+    codes of true sentences in the equality-only additive language. Its witness
+    uses the nine-step elimination procedure adapted from Ann Yasuhara.
+    A common deterministic tape model gives a doubly exponential exact-length
+    worst-case time lower bound for each correct decider and a doubly exponential
+    peak workspace upper bound for a constructed correct decider.
+  authors: ["Yu Tong"]
+  responsible_maintainers: ["Yu Tong"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.LO, cs.CC]
+  msc2020: ["03B25", "03D15"]
+sources:
+  - title: "Presburger’s Theorem: A Theory of Decidability of Addition on Natural Numbers"
+    authors: ["Yu Tong"]
+    type: essay
+    id: https://github.com/harrytong/presburger_lean/releases/tag/v1.0.0
+    location: https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/Presburger_Original_Yu_Tong.pdf
+    relationship: formalizes
+    contributors:
+      - name: Ann Yasuhara
+        role: Assigned the topic and reviewed the original essay.
+    author_endorsement: participated
+  - title: Recursive Function Theory and Logic
+    authors: ["Ann Yasuhara"]
+    type: book
+    location: "Academic Press, 1971, pp. 285–295."
+    relationship: adapts
+    note: The historical nine-step construction uses explicit guards and corrected arithmetic formulas.
+  - title: Super-Exponential Complexity of Presburger Arithmetic
+    authors: ["Michael J. Fischer", "Michael O. Rabin"]
+    type: article
+    location: "Complexity of Computation, 1974, pp. 27–41."
+    relationship: background
+    note: Historical source cited by the essay for the time lower bound. The Lean result fixes its own input encoding and machine.
+  - title: The Computational Complexity of Logical Theories
+    authors: ["Jeanne Ferrante", "Charles W. Rackoff"]
+    type: book
+    location: "Lecture Notes in Mathematics 718, 1979, pp. 47–54."
+    relationship: background
+    note: Source for the essay's discussion of bounded witnesses and space.
+related_formalizations:
+  - id: https://github.com/harrytong/presburger_lean/releases/tag/v1.0.0
+    relationship: builds-on
+    note: The same author's released formalization supplies the proof development and four statements.
+status:
+  scope: >-
+    Quantifiers range over the natural numbers. Encoded input length counts original-language
+    prefix tokens, with unary variable indices. Correctness and costs refer to encoded
+    sentences. The positive time-bound constant is uniform across deciders; the threshold
+    may depend on the decider, and the hard input has exactly the stated length.
+    Time counts transitions through first halt. Space counts visited work cells on one
+    semi-infinite work tape; the separate input tape is read-only. Theorem 4 is existential
+    in the constant; the explicit constant 132 is in a supporting theorem.
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT"]
+      tool_setup: >-
+        AI-assisted Lean formalization and proof repairs under the author's direction,
+        using compiler diagnostics, Lean tactics, module builds, axiom checks and Comparator.
+review:
+  status: self-assessed
+  notes: >-
+    The author rebuilt and audited the v1.0.0 proof development on Ubuntu.
+    The release includes the evidence for that version. The Palomar branch
+    changes module visibility and makes the mathematical Challenge self-contained.
+    Its verification evidence is specific to the commit checked. Yasuhara's review
+    concerned the original essay, not this Lean development.

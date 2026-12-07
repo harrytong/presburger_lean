@@ -1,8 +1,13 @@
-import PresburgerWitnessProjection
+module
+
+public import PresburgerWitnessProjection
 
 /-! One unrestricted projection on signed affine matrices. Subtracting a
 common period from a least witness either leaves the natural domain or changes
 a comparison. Its row then supplies an equality pivot with a bounded offset. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

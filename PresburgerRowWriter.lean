@@ -1,7 +1,12 @@
-import PresburgerInputWriter
+module
+
+public import PresburgerInputWriter
 
 /-! A writer for each actual guard/action row in the packed tick formula.
 The program, level, ambient scope, and row are fixed before the input is read. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

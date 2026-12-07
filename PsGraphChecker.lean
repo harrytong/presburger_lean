@@ -1,8 +1,12 @@
-import PsGraphComparison
+module
+
+public import PsGraphComparison
 
 /-! Check Ps certificates with graph-valued conclusions. MP annotations refer
 to literal core syntax. External targets and axiom inputs admit abbreviations.
 A generalization adds one cell above its child's root. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import PresburgerSearchWidth
+module
+
+public import PresburgerSearchWidth
 
 /-! A physical bounded quantifier loop. Both services return on their last
 clocked instruction. Body success short-circuits; a mismatch invokes the
 binary counter. Overflow returns the exhausted quantifier verdict. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

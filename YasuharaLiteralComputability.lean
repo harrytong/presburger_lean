@@ -1,11 +1,16 @@
-import AtomicDNFComputability
-import YasuharaStep1
+module
+
+public import AtomicDNFComputability
+public import YasuharaStep1
 
 /-!
 Computable representations and literal operations for the explicit Yasuhara
 route. All Primrec theorems in this module fix the finite scope n. No complete
 alternative eliminator, alternative atom normalization, or QF recursion is used.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 8000000

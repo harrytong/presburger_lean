@@ -1,9 +1,14 @@
-import PresburgerSearchField
-import PresburgerUniversalRankReturn
+module
+
+public import PresburgerSearchField
+public import PresburgerUniversalRankReturn
 
 /-! Build the doubly exponential candidate field by running the verified
 allocator twice. Its first output doubles as the second pass's binary clock.
 A two-state scanner travels between the two delimiters of that clock. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

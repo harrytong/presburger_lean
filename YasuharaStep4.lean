@@ -1,4 +1,6 @@
-import YasuharaStep3
+module
+
+public import YasuharaStep3
 
 /-!
 # Explicit Yasuhara Step 4
@@ -13,6 +15,8 @@ as separate branches. Empty lists preserve absence instead of becoming false.
 This is a syntactic construction independent of the assignment. It does not
 eliminate the existential quantifier or invoke an existing eliminator.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

@@ -1,7 +1,12 @@
-import PresburgerSearchPrenexTotal
-import YasuharaPreprocessing
+module
+
+public import PresburgerSearchPrenexTotal
+public import YasuharaPreprocessing
 
 /-! Convert arbitrary input words to closed prenex search instances. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

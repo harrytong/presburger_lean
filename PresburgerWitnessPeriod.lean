@@ -1,7 +1,12 @@
-import PresburgerWitnessBase
+module
+
+public import PresburgerWitnessBase
 
 /-! Bounded representatives for one free variable of an arbitrarily nested
 original formula. The bounds are computed on its Yasuhara elimination output. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

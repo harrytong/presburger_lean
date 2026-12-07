@@ -1,7 +1,12 @@
-import PresburgerSearchEarlierRowRun
+module
+
+public import PresburgerSearchEarlierRowRun
 
 /-! Save the position of a source variable, construct its occurrence row,
 recover both heads, and emit its renamed index. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

@@ -1,7 +1,12 @@
-import PresburgerSearchMatrixFrames
+module
+
+public import PresburgerSearchMatrixFrames
 
 /-! The writer's physical cut row and inherited flag follow the converter's
 environment on descent through the source formula. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

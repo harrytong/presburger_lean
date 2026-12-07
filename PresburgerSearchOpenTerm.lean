@@ -1,6 +1,11 @@
-import PresburgerSearchAccumulate
+module
+
+public import PresburgerSearchAccumulate
 
 /-! A fixed interpreter for original prefix terms with indexed variables. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

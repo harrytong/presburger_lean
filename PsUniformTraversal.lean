@@ -1,4 +1,6 @@
-import PsCertificateTraversal
+module
+
+public import PsCertificateTraversal
 
 /-!
 Uniform primitive recursiveness of Ps certificate traversal, with fuel,
@@ -8,6 +10,9 @@ The existing parser, checker, encodings, and axiom predicates are unchanged.
 Canonical decoder/checkCode correspondence and arithmetic-truth completeness
 are not claimed. Awaiting local Lean compilation and axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

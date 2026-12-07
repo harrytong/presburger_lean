@@ -1,8 +1,12 @@
-import PsGraphWork
+module
+
+public import PsGraphWork
 
 /-! Compare the denotations of two expansion graphs by filling a table of
 node pairs. The row for a left cell reads only completed rows. Numbers are
 allocation addresses, with the newest cell at the head of each heap. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

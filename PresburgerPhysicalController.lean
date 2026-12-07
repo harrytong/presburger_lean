@@ -1,8 +1,13 @@
-import PresburgerMarkedRead
+module
+
+public import PresburgerMarkedRead
 
 /-! A finite controller on the interleaved work tape. Each physical transition
 reads just its current cell. The logical machine starts a cycle on its work
 marker with its control and logical left-end flag in registers. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

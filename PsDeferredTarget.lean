@@ -1,8 +1,12 @@
-import PsSearchExpansion
+module
+
+public import PsSearchExpansion
 
 /-! Delay the first target expansion until a certificate code decodes. After
 that point the existing shared probe carries the expanded syntax. The first
 decoded certificate is passed directly to the checker. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

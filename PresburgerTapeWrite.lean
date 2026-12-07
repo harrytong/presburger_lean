@@ -1,7 +1,12 @@
-import PresburgerTapeBits
+module
+
+public import PresburgerTapeBits
 
 /-! Packed writes on the finite work-tape segment. The free variables encode
 an old pair, a proposed new pair and the mask of the scanned cell. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

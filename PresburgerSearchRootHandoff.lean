@@ -1,6 +1,11 @@
-import PresburgerSearchGeometricLayout
+module
+
+public import PresburgerSearchGeometricLayout
 
 /-! Physically link geometric initialization to the truth search for closed prenex inputs. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

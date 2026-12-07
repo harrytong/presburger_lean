@@ -1,9 +1,14 @@
-import PresburgerUniformHistoryWriter
+module
+
+public import PresburgerUniformHistoryWriter
 
 /-! One preliminary pass emits the unused universal quantifiers in the original
 exact-length reduction. On each input token, the pass emits the difference between
 the prescribed slope and the total length written for that token by the later
 passes. The left endmarker supplies the constant part of the difference. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

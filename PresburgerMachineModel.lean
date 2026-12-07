@@ -1,10 +1,14 @@
-import FormulaEncoding
-import PsStep8Derivations
+module
+
+public import FormulaEncoding
+public import PsStep8Derivations
 
 /-! Deterministic read-only input and one semi-infinite work tape. A transition sees
 only the control state and the two scanned symbols. Halt consumes one transition.
 Space counts distinct work cells visited, including the initially scanned cell.
 Input length is the number of original-language prefix tokens between endmarkers. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

@@ -1,11 +1,16 @@
-import YasuharaStep3Computability
-import YasuharaStep4
+module
+
+public import YasuharaStep3Computability
+public import YasuharaStep4
 
 /-!
 Fixed-scope primitive recursiveness of the existing explicit Step 4.
 Enumerate every syntactic candidate with the existing comparison guards;
 retain ties, duplicate branches, absence, and exact Cartesian ordering.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

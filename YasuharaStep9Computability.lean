@@ -1,11 +1,16 @@
-import YasuharaStep8Computability
-import YasuharaStep9
+module
+
+public import YasuharaStep8Computability
+public import YasuharaStep9
 
 /-!
 Primitive recursiveness of the unchanged Step 9 and full nine-stage pass,
 at each fixed finite scope. Exact structural equality reuses the verified
 Yasuhara Step 1 normalizer on positive expressions; no alternative eliminator.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

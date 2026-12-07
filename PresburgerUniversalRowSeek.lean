@@ -1,8 +1,13 @@
-import PresburgerDiagonalLanguage
+module
+
+public import PresburgerDiagonalLanguage
 
 /-! Stream through the unary header and skip a supplied unary number of
 variable-length transition rows. On success the input head points to the
 selected opcode and the work head points to the counter terminator. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,10 +1,14 @@
-import YasuharaCompletion
+module
+
+public import YasuharaCompletion
 
 /-!
 Structural costs of the explicit Yasuhara procedure. Measures are token
 length, DNF list length, binder reductions and table entries. The finite
 alphabet envelope bounds intermediate states of the uniform finish loop.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

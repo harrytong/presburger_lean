@@ -1,6 +1,11 @@
-import PresburgerUniversalLoop
+module
+
+public import PresburgerUniversalLoop
 
 /-! Finite run prefixes of the blank-tape universal interpreter, with uniform resource bounds. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

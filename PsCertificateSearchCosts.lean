@@ -1,4 +1,6 @@
-import PsCertificateBounds
+module
+
+public import PsCertificateBounds
 
 /-!
 Ascending search with a fixed-width little-endian candidate register.
@@ -8,6 +10,9 @@ fuel used to define the simulator, and its metalevel accounting are outside the
 register model. The resource theorems count calls, visited cells and peak
 candidate width separately. The exact budget from Bounds is supplied externally.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace YuTong.Presburger.PsCertificates.SearchCosts
 

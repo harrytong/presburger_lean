@@ -1,6 +1,11 @@
-import PresburgerSearchFlagReturn
+module
+
+public import PresburgerSearchFlagReturn
 
 /-! Constructor headers of the compact matrix, in source preorder. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

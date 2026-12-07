@@ -1,5 +1,7 @@
-import YasuharaStep2Computability
-import YasuharaStep3
+module
+
+public import YasuharaStep2Computability
+public import YasuharaStep3
 
 /-!
 Primitive recursiveness of the existing Step 3 congruence solver.
@@ -8,6 +10,9 @@ insufficient fuel and zero coefficients/modulus. Solving uses the original
 product modulus, supplied coefficient-sum fuel, and bounded residue test.
 This module does not classify the Step 3 bound-normalization pipeline.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

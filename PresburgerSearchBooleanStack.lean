@@ -1,6 +1,11 @@
-import PresburgerSearchBoolean
+module
+
+public import PresburgerSearchBoolean
 
 /-! Input-driven Boolean control with three work bits per pending connective. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

@@ -1,8 +1,13 @@
-import PresburgerTableauWriter
+module
+
+public import PresburgerTableauWriter
 
 /-! Emit the portion of the closed history sentence preceding its packed tick.
 The outer dimension and exclusive mask use the input-dependent level. The three
 row tests use the successor level for the square tableau. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

@@ -1,14 +1,16 @@
 # Presburger’s theorem in Lean 4.36.0
 
+This branch prepares Yu Tong’s four essay theorems for Palomar. The repository’s Lean and Python code is licensed under Apache-2.0. The [original publication](https://github.com/harrytong/presburger_lean/releases/tag/v1.0.0) contains the essay, historical scans and the audit of that release. The Palomar workflow checks the commit identified on its run page.
+
 **This repository contains the official Lean 4.36.0 formalization of Yu Tong’s paper and Ann Yasuhara’s nine-step decision procedure.**
 
 Can an algorithm decide whether a sentence about addition is true of the natural numbers? Presburger’s theorem says yes, even when the sentence quantifies over all natural numbers. This repository formalizes the decision procedure and two bounds on its computational cost.
 
-The starting point is Yu Tong’s Rutgers essay, *Presburger’s Theorem: A Theory of Decidability of Addition on Natural Numbers*. Professor Ann Yasuhara assigned the topic and reviewed the essay. Its proof of decidability follows her *Recursive Function Theory and Logic* (1971), pp. 285–295. The repository preserves the transcription and gives the four numbered theorems a common Lean entry point. [Read the essay](source/presburgers_theorem.tex) · [Read the four Lean statements](PresburgerEssayTheorems.lean)
+The starting point is Yu Tong’s Rutgers essay, *Presburger’s Theorem: A Theory of Decidability of Addition on Natural Numbers*. Professor Ann Yasuhara assigned the topic and reviewed the essay. Its proof of decidability follows her *Recursive Function Theory and Logic* (1971), pp. 285–295. The repository preserves the transcription and gives the four numbered theorems a common Lean entry point. [Read the essay](https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/presburgers_theorem.tex) · [Read the four Lean statements](PresburgerEssayTheorems.lean)
 
 The formal language has zero, successor, addition, and equality. It excludes general multiplication of variables. The quantifier-elimination development uses order and congruence atoms in the extended quantifier-free language. Its truth checker connects finite token strings and numeric sentence codes to truth in the natural numbers.
 
-The reference materials include the [original essay scan](source/Presburger_Original_Yu_Tong.pdf), the [PDF rendered from LaTeX](source/presburgers_theorem.pdf), and [six desktop captures of Yasuhara’s book, pp. 284–295](source/yasuhara_desktop/).
+The reference materials include the [original essay scan](https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/Presburger_Original_Yu_Tong.pdf), the [PDF rendered from LaTeX](https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/presburgers_theorem.pdf), and [six desktop captures of Yasuhara’s book, pp. 284–295](https://github.com/harrytong/presburger_lean/tree/v1.0.0/source/yasuhara_desktop).
 
 ## The four theorems
 
@@ -58,8 +60,8 @@ Each invocation creates a dated directory under `audit_full/` containing its own
 
 Docker Compose builds the pinned Lean toolchain and runs the full audit in one Ubuntu container. The container runs Comparator once on the four essay statements. Ubuntu and Docker Desktop for Windows (Linux containers) use the same Dockerfile and Compose service. Set `LEAN_NUM_THREADS` to suit the CPU cores available to Docker and the capacity you want to reserve for other work. The maintainer uses 24 on the Ubuntu server and 8 on the Windows workstation. Setup, commands, and instructions for collecting the logs are in the [container runbook](container/README.md).
 
-## Recorded verification
+## Verification of the original release
 
 On December 7, 2026, the maintainer’s Windows checkout passed the four essay theorem type and axiom checks. Comparator accepted all four exported solution targets with Lean’s default kernel. The permitted axioms were `propext`, `Classical.choice`, and `Quot.sound`. Comparator ran with sandboxing disabled on Windows. The four `sorry` declarations in the challenge file are placeholders for the reference statements.
 
-The Lean 4.36.0 formalization passed the full build and axiom audit on Ubuntu. Sandboxed Comparator accepted the four essay theorem statements and their exported proofs. The run recorded hashes for the audited inputs. [Ubuntu verification record](verification/ubuntu/result.json) · [Comparator configuration](verification/ubuntu/comparator.json) · [Comparator log](verification/ubuntu/comparator.log)
+The Lean 4.36.0 formalization passed the full build and axiom audit on Ubuntu. Sandboxed Comparator accepted the four essay theorem statements and their exported proofs. The run recorded hashes for the audited inputs. [Ubuntu verification record](https://github.com/harrytong/presburger_lean/blob/v1.0.0/verification/ubuntu/result.json) · [Comparator configuration](https://github.com/harrytong/presburger_lean/blob/v1.0.0/verification/ubuntu/comparator.json) · [Comparator log](https://github.com/harrytong/presburger_lean/blob/v1.0.0/verification/ubuntu/comparator.log)

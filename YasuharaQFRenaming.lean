@@ -1,10 +1,15 @@
-import YasuharaRenamingComputability
+module
+
+public import YasuharaRenamingComputability
 
 /-!
 Exact QF renaming for historical preprocessing. A bounded prefix scanner
 consumes a whole atom or one Boolean constructor per step. Modulus payloads
 are kept separate from term-variable indices. This is not normalization.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

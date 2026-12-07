@@ -1,6 +1,11 @@
-import PresburgerSearchAccess
+module
+
+public import PresburgerSearchAccess
 
 /-! Copy an indexed binary assignment to a contiguous fresh field beyond the youngest active binder. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

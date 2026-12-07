@@ -1,4 +1,6 @@
-import EliminationComputability
+module
+
+public import EliminationComputability
 
 /-!
 Uniform representations for a varying scope paired with a core or QF formula.
@@ -6,6 +8,9 @@ The subtype predicates are uniformly primitive recursive in scope and tokens.
 No uniform computability theorem for elimination or the truth checker is
 assumed or asserted here. 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

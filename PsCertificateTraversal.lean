@@ -1,4 +1,6 @@
-import PsWitnessDispatch
+module
+
+public import PsWitnessDispatch
 
 /-!
 Fuel-bounded numeric traversal of the existing Ps certificate stream.
@@ -8,6 +10,9 @@ unconsumed input on success. Uniform-in-fuel primitive recursiveness and the
 canonical decode/checkCode wrappers are not claimed here.
 Awaiting local Lean compilation and kernel axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

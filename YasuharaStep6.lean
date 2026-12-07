@@ -1,4 +1,6 @@
-import YasuharaStep5
+module
+
+public import YasuharaStep5
 
 /-!
 # Explicit Yasuhara Step 6 (p. 292, Exercise 14.34)
@@ -9,6 +11,8 @@ Congruence solvability uses Step 3's verified finite residue test; the separate
 gcd-divisibility characterization is not asserted here. No complete eliminator
 is invoked. The change of variable in the no-congruence case retains its image.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

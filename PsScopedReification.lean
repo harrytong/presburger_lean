@@ -1,4 +1,6 @@
-import PsSelectiveEquality
+module
+
+public import PsSelectiveEquality
 
 /-!
 Fresh-name reification and reverse logical-axiom witnesses.
@@ -9,6 +11,9 @@ These are syntax and logical-axiom results, not reverse proof translation.
 Whole-proof translation still needs bound-name renaming compatibility.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

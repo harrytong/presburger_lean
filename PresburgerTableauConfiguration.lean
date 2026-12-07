@@ -1,8 +1,13 @@
-import PresburgerTableauCells
+module
+
+public import PresburgerTableauCells
 
 /-! Three marked columns per time row record the control and the two head positions.
 Each component has its own packed Boolean rectangle. The free query arguments are
 ordinary natural numbers, including the work-head position. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

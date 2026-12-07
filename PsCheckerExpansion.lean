@@ -1,8 +1,12 @@
-import PsReferenceCosts
+module
+
+public import PsReferenceCosts
 
 /-! Ordered expansion calls of the previously metered Ps checker. Each call
 starts a fresh graph. The list retains the scope at an arithmetic or logical
 leaf beneath generalization. Charges apply to this structural model. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

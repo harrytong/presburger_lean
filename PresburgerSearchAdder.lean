@@ -1,8 +1,13 @@
-import PresburgerSearchVariable
+module
+
+public import PresburgerSearchVariable
 
 /-! Binary addition for term evaluation. A scratch row holds alternating
 operand digits, least significant first. Each column keeps its first digit
 and replaces its second digit by the sum bit. The right blank ends the pass. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

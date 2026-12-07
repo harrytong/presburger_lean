@@ -1,4 +1,6 @@
-import PsReverseTranslation
+module
+
+public import PsReverseTranslation
 
 /-!
 Native named arithmetic schemes for the corrected additive Ps presentation.
@@ -8,6 +10,9 @@ Forward translation here targets the explicitly defined open scoped schemes;
 their derivability from the existing closed PsTheory remains a separate task.
 Lean compilation and kernel axiom inspection are pending the local verifier.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

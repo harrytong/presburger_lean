@@ -1,4 +1,6 @@
-import PsTermOperations
+module
+
+public import PsTermOperations
 
 /-!
 Capture-avoiding formula substitution by a primitive-recursive token machine.
@@ -8,6 +10,9 @@ The correctness statement is syntactic agreement with PsArithmetic.subst.
 No full-checker computability or arithmetic completeness is assumed.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

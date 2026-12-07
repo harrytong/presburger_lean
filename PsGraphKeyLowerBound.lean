@@ -1,8 +1,12 @@
-import PsGraphPolynomialBounds
+module
+
+public import PsGraphPolynomialBounds
 
 /-! Exact key comparisons for chains of universal generalizations. Heaps store
 the newest address first. At two binder cells the left predecessor is at the
 head of its table, while the right predecessor can lie deep in the row. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

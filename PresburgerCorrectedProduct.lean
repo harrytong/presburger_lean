@@ -1,8 +1,13 @@
-import PresburgerShortPrimes
+module
+
+public import PresburgerShortPrimes
 
 /-! A bounded graph of ordinary multiplication in the original language.
 A universal prefix check makes the range condition expressible without using
 ordinary multiplication as an object-language operation. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

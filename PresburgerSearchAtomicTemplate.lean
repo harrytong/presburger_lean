@@ -1,6 +1,12 @@
-import PresburgerSearchConstructorHeader
+module
+
+public import PresburgerSearchConstructorHeader
 
 /-! Physical emission of the normalized equivalence at an equality occurrence. -/
+
+set_option backward.privateInPublic true
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

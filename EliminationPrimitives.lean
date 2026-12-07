@@ -1,10 +1,15 @@
-import CoreDecoderComputability
+module
+
+public import CoreDecoderComputability
 
 /-!
 Computability foundations for term arithmetic and bound operations used by
 the existing alternative eliminator. No computation of truth is assumed.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000

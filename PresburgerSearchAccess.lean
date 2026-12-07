@@ -1,6 +1,11 @@
-import PresburgerSearchSkip
+module
+
+public import PresburgerSearchSkip
 
 /-! Physical access to a unary-indexed binder and a streaming observer of its binary digits. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

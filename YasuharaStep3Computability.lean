@@ -1,4 +1,6 @@
-import YasuharaCongruenceComputability
+module
+
+public import YasuharaCongruenceComputability
 
 /-!
 Fixed-scope primitive recursiveness of the full existing Yasuhara Step 3.
@@ -6,6 +8,9 @@ The original common-bound preparation is combined with the previously
 classified congruence solver. Exact equality retains list order, guards,
 absent congruences and the rejection of inconsistent clauses.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

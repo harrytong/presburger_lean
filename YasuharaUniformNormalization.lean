@@ -1,11 +1,16 @@
-import YasuharaUniformLiterals
-import YasuharaNormalizationComputability
+module
+
+public import YasuharaUniformLiterals
+public import YasuharaNormalizationComputability
 
 /-!
 Scope-uniform full Yasuhara Step 1 on token fields. A suffix table computes
 both polarities jointly in fuel, scope, and input. Original literal ordering,
 Cartesian distribution and duplicate branches are preserved exactly.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

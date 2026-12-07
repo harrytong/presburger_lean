@@ -1,4 +1,6 @@
-import FormulaEncoding
+module
+
+public import FormulaEncoding
 
 /-!
 Computability foundation for the alternative Presburger algorithm.
@@ -10,6 +12,8 @@ The final natural-number checker has a semantic correctness theorem, but its
 computability is NOT proved here. Parser and elimination computability remain
 separate work. This source awaits compilation against the pinned toolchain.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

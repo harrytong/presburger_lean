@@ -1,4 +1,6 @@
-import YasuharaStep8
+module
+
+public import YasuharaStep8
 
 /-!
 # Explicit Yasuhara Step 9 (p. 293)
@@ -9,6 +11,8 @@ any well-scoped one-hole context. One such replacement removes exactly one
 explicit quantifier. The driver selecting and repeating replacements, the
 historical preprocessing, and internal Ps derivations are not supplied here.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

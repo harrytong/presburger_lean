@@ -1,6 +1,11 @@
-import PresburgerSearchGroundSum
+module
+
+public import PresburgerSearchGroundSum
 
 /-! Evaluate a successor chain plus a ground term using the allocated result field once. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

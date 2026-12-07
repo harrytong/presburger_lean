@@ -7,7 +7,7 @@ Use Lean 4.36.0 for the official formalization of Yu Tong’s essay and Ann Yasu
 - The four public targets are `YuTong.Presburger.Essay.theorem1` through `YuTong.Presburger.Essay.theorem4`. Trace the relevant import and edit the proof at its point of construction. Preserve the target’s type, quantifier order, and hypotheses.
 - The second target uses `historical_truth_primitive_recursive` from the Yasuhara development. Preserve its witness and the connection to `TrueSentenceCode`. The alternative semantic eliminator in `Presburger.lean` and the completeness theorem for the formal calculus serve distinct purposes. [YasuharaCompletion.lean](YasuharaCompletion.lean) · [PsCompleteness.lean](PsCompleteness.lean)
 - For Theorems 3 and 4, keep the concrete `TapeMachine.model`, original sentence encoding, and definitions of time and peak workspace. In Theorem 3 the positive constant precedes the universal quantifier over deciders. In `sentence_space`, correctness and the space bound concern one run of the constructed decider.
-- When a historical formula and a Lean lemma differ, consult the transcription and source comparison. Preserve the transcription and document the mathematical correction beside the proof. [Essay transcription](source/presburgers_theorem.tex) · [Source comparison](YASUHARA_COMPARISON.md)
+- When a historical formula and a Lean lemma differ, consult the transcription and source comparison. Preserve the transcription and document the mathematical correction beside the proof. [Essay transcription](https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/presburgers_theorem.tex) · [Source comparison](YASUHARA_COMPARISON.md)
 
 ## Build and audit a change
 

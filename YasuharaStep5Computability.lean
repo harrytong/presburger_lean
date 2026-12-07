@@ -1,11 +1,16 @@
-import YasuharaStep4Computability
-import YasuharaStep5
+module
+
+public import YasuharaStep4Computability
+public import YasuharaStep5
 
 /-!
 Fixed-scope primitive recursiveness of the original Step 5 stable partition.
 The presence test is structural. Guards remain attached to their own branch.
 No satisfiability test or missing-constraint elimination is substituted.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

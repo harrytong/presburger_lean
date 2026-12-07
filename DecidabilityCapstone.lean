@@ -1,4 +1,6 @@
-import TruthCheckerComputability
+module
+
+public import TruthCheckerComputability
 
 /-!
 Final statement of semantic Presburger decidability for the chosen encoding.
@@ -7,6 +9,9 @@ Truth is defined using Original.eval, independently of the Boolean checker.
 No assertion about derivability in Ps or the historical nine steps is made.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,4 +1,6 @@
-import PsNamedVariables
+module
+
+public import PsNamedVariables
 
 /-!
 Syntactic substitution compatibility for the named-variable translation.
@@ -7,6 +9,9 @@ Source convention: Yasuhara pp. 202-203 (substitution and free-for), p. 223
 This module does not define or translate a complete named Hilbert calculus.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

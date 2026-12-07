@@ -1,8 +1,13 @@
-import PresburgerHardnessTransfer
+module
+
+public import PresburgerHardnessTransfer
 
 /-! Padded descriptions of finite transition tables and bounded self-interpretation.
 The semantic interpreter below uses Lean's machine semantics. Realizing its fast
 simulations on one physical work tape is a separate construction. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

@@ -1,4 +1,6 @@
-import UniformTermParser
+module
+
+public import UniformTermParser
 
 /-!
 Uniform primitive recursiveness of encoded formula parsing.
@@ -6,6 +8,8 @@ The table is indexed by scope and suffix. Its invariant has the explicit
 budget n + fuel ≤ bound, allowing quantifier bodies to use scope n + 1.
 No formula/truth computability result is assumed. Draft awaiting compilation.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

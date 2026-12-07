@@ -1,8 +1,13 @@
-import PresburgerMarkedWriter
+module
+
+public import PresburgerMarkedWriter
 
 /-! Read a complete symbol from the marked split tape. The same controller
 can enter with its saved left-end flag. Separate physical probes supply the
 first-anchor test and the simulated work-origin test needed for head moves. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 

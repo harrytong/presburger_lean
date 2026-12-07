@@ -1,7 +1,12 @@
-import PresburgerLengthCover
+module
+
+public import PresburgerLengthCover
 
 /-! Exact-length transfer of an almost-everywhere source time lower bound.
 The source hardness hypothesis is stated for arbitrary machines on original source words. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

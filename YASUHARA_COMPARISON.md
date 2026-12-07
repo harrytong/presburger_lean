@@ -3,7 +3,7 @@
 Reviewed visually on 2026-11-14 from the user's eleven screenshots, printed
 pages 285–295 of Ann Yasuhara, *Recursive Function Theory and Logic* (1971),
 section 14.5. No OCR layer or external full-text copy was used. Screenshot
-identities, page numbers and hashes are in `source/YASUHARA_SCREENSHOTS.json`.
+identities, page numbers and hashes are in [the screenshot inventory](https://github.com/harrytong/presburger_lean/blob/v1.0.0/source/YASUHARA_SCREENSHOTS.json).
 The original screenshots remain separate user attachments, not altered images
 or reconstructed book pages in this archive.
 

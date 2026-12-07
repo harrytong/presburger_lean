@@ -1,9 +1,14 @@
-import PresburgerTransitionTable
+module
+
+public import PresburgerTransitionTable
 
 /-! One bounded machine tick on a packed work segment. The ten configuration
 fields describe two consecutive snapshots. The eleventh input is the exclusive
 work-mask limit. The control encoding reserves q and q+1 for the two answers.
 Clock and peak are observational counters and do not enter transition selection. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

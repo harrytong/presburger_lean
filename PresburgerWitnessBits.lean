@@ -1,6 +1,11 @@
-import PresburgerWitnessGrowth
+module
+
+public import PresburgerWitnessGrowth
 
 /-! Binary space for quantified values in the original-language finite search. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 4096

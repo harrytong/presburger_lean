@@ -1,8 +1,13 @@
-import PresburgerUniversalRankReturn
+module
+
+public import PresburgerUniversalRankReturn
 
 /-! Locate a marked blank frontier and dispatch from a unary state field.
 The frontier marker is temporary. The argument to the correctness theorem
 includes both the marker and blank space from that point onward. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

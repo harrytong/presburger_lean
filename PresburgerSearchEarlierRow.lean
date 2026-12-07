@@ -1,9 +1,14 @@
-import PresburgerSearchSuffixRow
+module
+
+public import PresburgerSearchSuffixRow
 
 /-! A reverse pass on the original input. On entry the input head is at the
 cut, the work head is at the blank guard, and the suffix slots are present.
 The left side of the guard holds the unary subtree balance. The right side
 holds dense four-cell slots. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

@@ -1,8 +1,13 @@
-import PresburgerWitnessSearch
+module
+
+public import PresburgerWitnessSearch
 
 /-! Quantitative projection of an equality-guarded quantifier.
 Signed rows describe affine expressions over natural variable assignments.
 The extra coordinate at none is the constant term. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

@@ -1,8 +1,13 @@
-import PresburgerInputMove
+module
+
+public import PresburgerInputMove
 
 /-! Compile the finite control of a fixed program to a disjunction of
 original-language formulas. Each row first checks its three input fields,
 then evaluates the formula supplied for that row's action. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8192

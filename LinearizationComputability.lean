@@ -1,4 +1,6 @@
-import EliminationPrimitives
+module
+
+public import EliminationPrimitives
 
 /-!
 Primitive recursiveness of the existing Paper.linearize function.
@@ -6,6 +8,9 @@ A finite table computes a linearized term and its unconsumed suffix.
 Exact syntax-tree equality is proved before transferring computability.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000

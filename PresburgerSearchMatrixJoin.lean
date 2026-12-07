@@ -1,8 +1,13 @@
-import PresburgerSearchMatrixTraversal
+module
+
+public import PresburgerSearchMatrixTraversal
 
 /-! Token-level matrix composition under prenex conversion. An environment
 assigns each free variable its final de Bruijn index in the output matrix.
 The trailing count records binders from subtrees to the right. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 

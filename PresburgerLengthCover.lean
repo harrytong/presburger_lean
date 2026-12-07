@@ -1,6 +1,11 @@
-import PresburgerPhysicalRun
+module
+
+public import PresburgerPhysicalRun
 
 /-! A finite family of padded reductions reaching every target length from the intercept onwards. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

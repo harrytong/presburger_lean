@@ -1,8 +1,12 @@
-import PsGraphKeyLowerBound
+module
+
+public import PsGraphKeyLowerBound
 
 /-! Dense expansion-graph comparison. The cost unit is an attempted array
 element lookup, including a lookup returning the default. Appends, payload
 comparisons, index arithmetic and allocation have separate costs. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import ComputabilityFoundation
+module
+
+public import ComputabilityFoundation
 
 /-!
 Computability stage 2: the existing unary variable-index parser.
@@ -7,6 +9,8 @@ inputs, not only on encoded indices. Scope checking and a natural-number input
 wrapper are included. Term/formula parsing and full truth-checker computability
 remain separate work. 
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

@@ -1,9 +1,14 @@
-import PresburgerExactLengthWriter
+module
+
+public import PresburgerExactLengthWriter
 
 /-! Read the token image left on the work tape by the exact-length reduction.
 A binary decision tree in finite control reads one work cell per tick. Node 1
 is its root, node 0 denotes the right endmarker, and nodes 16 through 31 are
 the leaves. The logical left endmarker is determined by input position zero. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

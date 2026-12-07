@@ -1,4 +1,6 @@
-import PsUniformTraversal
+module
+
+public import PsUniformTraversal
 
 /-!
 Canonical guards for the original Ps numeric checker. A scope-independent
@@ -8,6 +10,9 @@ The final statements classify the original verifyCode on all numeric inputs,
 and checkCode at each fixed scope. Arithmetic-truth completeness is separate.
 Awaiting local Lean compilation and kernel axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

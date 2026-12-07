@@ -1,8 +1,13 @@
-import PsVerifierCosts
+module
+
+public import PsVerifierCosts
 
 /-! Cost is the number of structural term/formula equality entries, with one
 entry per compared constructor pair. Variable indices use one comparison.
 The meter follows the original left-first Boolean conjunction. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 8192

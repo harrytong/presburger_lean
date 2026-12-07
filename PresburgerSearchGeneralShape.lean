@@ -1,9 +1,14 @@
-import PresburgerSearchAtomWriter
+module
+
+public import PresburgerSearchAtomWriter
 
 /-! Recognize an entire original formula on the source tape. Quantifiers have
 the same operand sort and arity as negation. The substitution happens only
 while the checker reads a token. A successful guard restarts its client on
 the original word, with both heads at zero and blank work tape. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

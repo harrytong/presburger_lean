@@ -1,6 +1,12 @@
-import PresburgerSearchFlagReference
+module
+
+public import PresburgerSearchFlagReference
 
 /-! Locate the inherited truth flag at a formula occurrence by scanning the original prefix backwards. -/
+
+set_option backward.privateInPublic true
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

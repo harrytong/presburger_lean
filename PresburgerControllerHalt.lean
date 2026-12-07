@@ -1,7 +1,12 @@
-import PresburgerPhysicalController
+module
+
+public import PresburgerPhysicalController
 
 /-! Complete halt cycles of the physical controller, including travel from the
 decoded symbol back to the marked work cell. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

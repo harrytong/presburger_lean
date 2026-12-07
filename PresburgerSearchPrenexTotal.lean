@@ -1,6 +1,11 @@
-import PresburgerSearchPrenexScope
+module
+
+public import PresburgerSearchPrenexScope
 
 /-! Decide closed prenex sentences including those with no binders. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

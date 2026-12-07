@@ -1,8 +1,13 @@
-import PresburgerHistoryPrefixWriter
+module
+
+public import PresburgerHistoryPrefixWriter
 
 /-! A single finite-control writer emits the unpadded history reduction at every
 input length. A program-selected row first scans the input and generates its work
 symbol guard. Only moving actions need a head scan and the three-case tape update. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

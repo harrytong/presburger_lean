@@ -1,8 +1,13 @@
-import PresburgerSearchCounter
+module
+
+public import PresburgerSearchCounter
 
 /-! Expand a binary countdown to a zero-filled field on the same work tape.
 The countdown is implemented by incrementing a reverse-order clock to overflow.
 The shared blank separates its least significant bit from the growing output. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

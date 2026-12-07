@@ -1,11 +1,16 @@
-import YasuharaStep9Computability
-import YasuharaIteration
+module
+
+public import YasuharaStep9Computability
+public import YasuharaIteration
 
 /-!
 Computable local branches for the existing proof-carrying iteration driver.
 A data-only sum retains exact output syntax and progress status. Fixed-scope
 classification here does not yet classify advance or the recursive finish.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

@@ -1,8 +1,12 @@
-import PsGraphPayloadCosts
+module
+
+public import PsGraphPayloadCosts
 
 /-! Source-level token-list construction for equality payloads. One write is
 one constructed token cons, including a cons copied from the left of append.
 The list carrying prepared graph cells and arithmetic on counters are uncharged. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

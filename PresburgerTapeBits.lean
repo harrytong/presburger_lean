@@ -1,9 +1,14 @@
-import PresburgerProductCapacity
+module
+
+public import PresburgerProductCapacity
 
 /-! Bit and work-symbol queries for bounded tape segments. The address argument
 is a binary place value. Both tracks are quantified natural numbers in the
 original language. The tape length and the position in the correctness theorem
 are metatheoretic parameters. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,5 +1,7 @@
-import YasuharaTruthComputability
-import YasuharaPreprocessing
+module
+
+public import YasuharaTruthComputability
+public import YasuharaPreprocessing
 
 /-!
 Primitive-recursive universal closure and validity through the existing Yasuhara
@@ -11,6 +13,9 @@ The final section transfers primitive recursiveness to the historical Boolean
 checker by exact equality. It does not classify the intermediate prenex or
 existential-normal-form transformations, or their running times.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

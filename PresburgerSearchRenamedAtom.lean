@@ -1,4 +1,9 @@
-import PresburgerSearchVariableAppend
+module
+
+public import PresburgerSearchVariableAppend
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

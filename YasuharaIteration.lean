@@ -1,4 +1,6 @@
-import YasuharaStep9
+module
+
+public import YasuharaStep9
 
 /-!
 # Iterating the explicit Yasuhara construction
@@ -10,6 +12,8 @@ preservation and an exact decrease of one in the explicit quantifier count.
 Well-founded iteration yields QF, positive DNF, and a closed Boolean decision
 function. This is a direct traversal, not the book's prenex preprocessing.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

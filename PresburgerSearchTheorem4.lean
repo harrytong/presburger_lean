@@ -1,7 +1,12 @@
-import PresburgerSearchMarkedImage
+module
+
+public import PresburgerSearchMarkedImage
 
 /-! Theorem 4 for the concrete tape machine obtained by validating the input,
 producing the marked compact word, and running the search reader. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

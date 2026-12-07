@@ -1,8 +1,12 @@
-import PsGraphChecker
+module
+
+public import PsGraphChecker
 
 /-! Comparison-table events in a short-circuit graph certificate checker.
 An event contains the two actual roots. Its charges are Boolean table entries
 and association-list key comparisons. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,16 @@
-import YasuharaStep6Computability
-import YasuharaStep7
+module
+
+public import YasuharaStep6Computability
+public import YasuharaStep7
 
 /-!
 Primitive recursiveness of the existing Step 7 at each fixed finite scope.
 An ordered natural-number residue enumeration agrees exactly with finRange.
 Scaling retains the multiplication image; no alternative eliminator is used.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

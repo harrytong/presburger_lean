@@ -1,8 +1,12 @@
-import PsAddressBits
+module
+
+public import PsAddressBits
 
 /-! Structural bit reads for presenting heap addresses. An emitting instruction
 decodes the little-endian register once; a stack shuffle bypasses the decoder.
 Read visits and ripple-carry writes have separate counters. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import YasuharaUniformStep4
-import YasuharaStep5Computability
+module
+
+public import YasuharaUniformStep4
+public import YasuharaStep5Computability
 
 /-!
 Scope-uniform Step 5 preserves the original structural stable partition.
 Validate all scoped fields before partitioning; guards stay with their branch.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

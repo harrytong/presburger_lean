@@ -1,8 +1,13 @@
-import PresburgerDispatchWriter
+module
+
+public import PresburgerDispatchWriter
 
 /-! A writer for the whole closed, unpadded tableau sentence at a fixed level.
 The input-dependent packed tick occurs at the end of the prefix word. All tokens
 before it can therefore be emitted at the first left endmarker. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

@@ -1,6 +1,11 @@
-import PresburgerSearchBooleanRoute
+module
+
+public import PresburgerSearchBooleanRoute
 
 /-! Bounded quantification over a quantifier-free body on a prepared tape. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

@@ -1,4 +1,6 @@
-import DNFComputability
+module
+
+public import DNFComputability
 
 /-!
 Primitive recursiveness of the existing Paper.eliminate function.
@@ -6,6 +8,9 @@ All finite-range and fold helpers are related by exact equality to the
 existing implementation. 
 Full formula recursion and truth-checker computability remain separate.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

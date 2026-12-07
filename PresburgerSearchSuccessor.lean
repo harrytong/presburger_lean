@@ -1,6 +1,11 @@
-import PresburgerSearchOperand
+module
+
+public import PresburgerSearchOperand
 
 /-! Physical evaluation of maximal chains of successors over a zero or indexed variable. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

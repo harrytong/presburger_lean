@@ -1,8 +1,12 @@
-import PsFormulaEncodingCosts
+module
+
+public import PsFormulaEncodingCosts
 
 /-! Numeric proof-prefix cons writes, including copies of the major premise
 at MP nodes. Token writes in encoded formula fields are tracked independently.
 Neither counter charges the cost of packing a list into a natural number. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

@@ -1,7 +1,12 @@
-import PresburgerScanWriter
+module
+
+public import PresburgerScanWriter
 
 /-! A finite block table writes one token word per scanned input symbol. The
 head-position compiler emits the unary endmarker numeral during the input pass. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

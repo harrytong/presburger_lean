@@ -1,8 +1,13 @@
-import PresburgerShortMultiplication
+module
+
+public import PresburgerShortMultiplication
 
 /-! Original-language predicates for the primes below 2^(2^k) and their least
 positive common multiple. The latter bounds an interval on which the prime
 residues separate natural numbers. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

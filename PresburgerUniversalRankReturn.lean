@@ -1,9 +1,14 @@
-import PresburgerUniversalActionExecute
+module
+
+public import PresburgerUniversalActionExecute
 
 /-! Reclaim the rank counter and return to the work marker of the executor.
 The counter guard is at an even address in unused space beyond the marked work
 head. Once the guard has been erased, odd payloads are crossed without testing
 them. Only even marker cells are tested on the return. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

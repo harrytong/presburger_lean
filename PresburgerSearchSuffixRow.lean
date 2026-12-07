@@ -1,8 +1,13 @@
-import PresburgerSearchOccurrenceRow
+module
+
+public import PresburgerSearchOccurrenceRow
 
 /-! Materialize the inactive suffix of a binder row from the input cut.
 The center separates a temporary unary count on the left from four-cell
 slots on the right. The count recovers the input cut during cleanup. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

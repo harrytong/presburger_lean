@@ -1,4 +1,6 @@
-import PsCongruenceDerivations
+module
+
+public import PsCongruenceDerivations
 
 /-!
 Unrestricted Step 1 derivations in the original Ps calculus. A nonzero bounded
@@ -6,6 +8,9 @@ residue cannot be a multiple of its modulus. Complementary residuals supply
 all shifted residue cases, so negated congruence is derived without a semantic
 truth-to-proof principle. The original ordered literal DNF is retained.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

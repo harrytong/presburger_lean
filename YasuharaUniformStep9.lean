@@ -1,10 +1,15 @@
-import YasuharaUniformStep8
-import YasuharaStep9Computability
+module
+
+public import YasuharaUniformStep8
+public import YasuharaStep9Computability
 
 /-!
 Uniform Step 9 uses the proved exact equality with Step 1 on positive expressions.
 Canonical input guards and all existing encodings are retained.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

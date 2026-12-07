@@ -1,8 +1,13 @@
-import PresburgerHeadWriter
+module
+
+public import PresburgerHeadWriter
 
 /-! Two bounded block tables share one append-only output tape. The first pass
 moves left on finishing its final block. A rewind state walks to the left marker
 and starts the second pass without disturbing the output. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

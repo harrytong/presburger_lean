@@ -83,7 +83,7 @@ def compile_module(lean, env, build, force):
     def parents(module):
         text = (ROOT / (module + ".lean")).read_text(encoding="utf-8-sig")
         names = []
-        for line in re.findall(r"^import[ \t]+([^\n]+)", text, re.MULTILINE):
+        for line in re.findall(r"^(?:public[ \t]+)?import[ \t]+([^\n]+)", text, re.MULTILINE):
             for name in line.split("--", 1)[0].split():
                 if (ROOT / (name + ".lean")).is_file():
                     names.append(name)

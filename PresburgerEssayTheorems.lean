@@ -1,11 +1,16 @@
-import Presburger
-import YasuharaCompletion
-import PresburgerTheorem3
-import PresburgerSearchTheorem4
+module
+
+public import Presburger
+public import YasuharaCompletion
+public import PresburgerTheorem3
+public import PresburgerSearchTheorem4
 
 /-! The four numbered theorems of Yu Tong's essay, in paper order.
 The second endpoint uses the original-language historical construction.
 The two complexity endpoints use the same concrete tape-machine model. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 

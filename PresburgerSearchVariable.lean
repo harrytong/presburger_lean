@@ -1,8 +1,13 @@
-import PresburgerSearchReturn
+module
+
+public import PresburgerSearchReturn
 
 /-! Read the zero test of an encoded de Bruijn variable from the active
 binder stack. The source carries the unary index on the outward and return
 journeys. All work-tape transitions write back the cell they read. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

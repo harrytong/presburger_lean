@@ -1,7 +1,12 @@
-import PresburgerWitnessPeriod
+module
+
+public import PresburgerWitnessPeriod
 
 /-! Finite evaluation on the original syntax with progressively larger
 quantifier ranges. A single multiplier can be supplied to the evaluator. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

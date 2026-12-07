@@ -1,4 +1,6 @@
-import FormulaRecursionComputability
+module
+
+public import FormulaRecursionComputability
 
 /-!
 Computability of the existing truth checkers, through closed QF evaluation.
@@ -6,6 +8,9 @@ No truth predicate is used to define an encoding or assumed to be computable.
 The final theorems concern the existing Encoding.checkEncoded and checkNumber.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

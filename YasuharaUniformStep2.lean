@@ -1,5 +1,7 @@
-import YasuharaUniformNormalization
-import YasuharaStep2Computability
+module
+
+public import YasuharaUniformNormalization
+public import YasuharaStep2Computability
 
 /-!
 Linearization with fuel, variable scope, and input tokens all varying.
@@ -8,6 +10,9 @@ scope-indexed output type. Exact agreement with Paper.linearize is proved.
 This isolates the token collector from earlier alternative elimination imports.
 The rest of this module builds the unchanged explicit Yasuhara Step 2.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

@@ -1,8 +1,13 @@
-import PresburgerUniversalSense
+module
+
+public import PresburgerUniversalSense
 
 /-! Start the universal sensing and dispatch machine on its own physical input.
 The input format is the original unary header, row table and arbitrary padding.
 The copy pass writes every source token, including the padding, as four bits. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

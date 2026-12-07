@@ -1,4 +1,8 @@
-import PsNormalizationDerivations
+module
+
+public import PsNormalizationDerivations
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

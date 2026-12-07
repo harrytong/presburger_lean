@@ -1,4 +1,6 @@
-import YasuharaUniformTraversal
+module
+
+public import YasuharaUniformTraversal
 
 /-!
 Primitive-recursive iteration of the original Yasuhara advance operation.
@@ -6,6 +8,9 @@ Fuel, scope, and changing numeric states are inputs to one finite iterator.
 Original token length plus one bounds the number of advance calls, not the
 size of intermediate formulas. The final QF is exactly Iteration.eliminate.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

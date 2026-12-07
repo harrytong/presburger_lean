@@ -1,4 +1,8 @@
-import PsSolverDerivations
+module
+
+public import PsSolverDerivations
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

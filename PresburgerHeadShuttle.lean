@@ -1,9 +1,13 @@
-import PresburgerSplitTape
+module
+
+public import PresburgerSplitTape
 
 /-! A finite-control round trip between two marked cells of the split layout.
 Even physical addresses carry markers and odd addresses carry the original
 ternary payload. The machine starts on the work marker, tests the input
 payload against a fixed symbol, and brings the answer back to the work marker. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

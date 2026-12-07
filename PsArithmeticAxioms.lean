@@ -1,4 +1,6 @@
-import OriginalLanguage
+module
+
+public import OriginalLanguage
 
 /-!
 Nonlogical arithmetic axioms for the additive Ps language.
@@ -9,6 +11,9 @@ This module defines syntax and proves standard-model validity of the axioms.
 It does not yet define a derivation calculus or prove Ps completeness.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

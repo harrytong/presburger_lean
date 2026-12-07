@@ -1,8 +1,12 @@
-import PresburgerHeadShuttle
+module
+
+public import PresburgerHeadShuttle
 
 /-! Relocate a head marker on the interleaved tape used by the shuttle.
 The effective direction is supplied by the caller. The work marker moves
 one logical cell and the input marker moves one four-bit token. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

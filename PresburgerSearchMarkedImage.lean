@@ -1,7 +1,12 @@
-import PresburgerSearchTwoPassWriter
+module
+
+public import PresburgerSearchTwoPassWriter
 
 /-! Run the two-pass converter on interleaved payload cells. The marker at
 zero distinguishes a clamped left move from an ordinary two-cell left move. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

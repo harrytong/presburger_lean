@@ -1,4 +1,6 @@
-import PsAxiomConstruction
+module
+
+public import PsAxiomConstruction
 
 /-!
 Primitive-recursive dispatch from the EXISTING packed axiom-witness codes.
@@ -8,6 +10,9 @@ syntax and indices, and the P8 free-occurrence side condition. This module
 does not yet classify traversal of whole certificate trees.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

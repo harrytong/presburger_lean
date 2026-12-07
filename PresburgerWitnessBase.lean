@@ -1,10 +1,15 @@
-import FormulaEncoding
-import YasuharaOriginal
+module
+
+public import FormulaEncoding
+public import YasuharaOriginal
 
 /-! Base case for bounded witnesses in the original language.
 With the older variables fixed, each term is affine in the newest variable.
 Past both constant terms an equality depends only on its two slopes and
 constant terms. This gives one representative for the whole remaining tail. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

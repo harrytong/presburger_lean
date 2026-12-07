@@ -1,6 +1,11 @@
-import PresburgerSearchMatrixBinder
+module
+
+public import PresburgerSearchMatrixBinder
 
 /-! Two input-selected quantifiers around an interpreted Boolean matrix. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

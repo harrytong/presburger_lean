@@ -1,4 +1,6 @@
-import PsCanonicalChecker
+module
+
+public import PsCanonicalChecker
 
 /-!
 Certificate search and recursive enumerability of Ps provability.
@@ -8,6 +10,9 @@ accepted certificate number. REPred classifies its domain, not arithmetic
 truth and not a total decision procedure. No previous definitions change.
 Awaiting local Lean compilation and kernel axiom audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

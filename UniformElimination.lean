@@ -1,10 +1,15 @@
-import UniformDNF
+module
+
+public import UniformDNF
 
 /-!
 Uniform existential elimination on token codes, with scope as input.
 Exact encoded agreement transfers the existing semantic correctness theorem.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

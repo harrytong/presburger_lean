@@ -1,6 +1,11 @@
-import PresburgerSearchFetch
+module
+
+public import PresburgerSearchFetch
 
 /-! Borrow the immediately following inactive stack field for a zero-extended variable operand. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

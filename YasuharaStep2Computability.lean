@@ -1,5 +1,7 @@
-import YasuharaNormalizationComputability
-import YasuharaStep2
+module
+
+public import YasuharaNormalizationComputability
+public import YasuharaStep2
 
 /-!
 Fixed-scope primitive recursiveness of the existing explicit Yasuhara Step 2.
@@ -8,6 +10,9 @@ Dependent constructors use positive coefficient fields. Total positive-gap
 helpers are proved equal to the original dependent branches before transfer.
 No alternative atom normalization or quantifier eliminator is used.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

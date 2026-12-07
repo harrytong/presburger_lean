@@ -1,8 +1,13 @@
-import PresburgerSearchGeneralShape
+module
+
+public import PresburgerSearchGeneralShape
 
 /-! Physical scope checking after general shape validation. One work cell is
 reserved at the left. A true frame represents a binder and a false frame a
 pending right child. A variable counts only true frames on its leftward tour. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

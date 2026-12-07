@@ -1,8 +1,13 @@
-import PresburgerUniversalRowRank
+module
+
+public import PresburgerUniversalRowRank
 
 /-! Physical decoding at the opcode selected by the universal row scanner.
 A move leaves its three finite fields in live control and the input head on
 the unary next-state field. That field can have any length. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 

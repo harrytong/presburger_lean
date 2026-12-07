@@ -1,8 +1,12 @@
-import PsGraphInputBounds
+module
+
+public import PsGraphInputBounds
 
 /-! Global bounds for structural comparison work. Each reached table consumes
 the sizes of its two operands. Charging each operand once also accounts for a
 derived root as it passes from a premise to its parent comparison. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

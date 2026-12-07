@@ -1,11 +1,16 @@
-import YasuharaUniformStep2
-import YasuharaStep3Computability
+module
+
+public import YasuharaUniformStep2
+public import YasuharaStep3Computability
 
 /-!
 Scope-uniform Step 3. Raw term fields retain the existing numeric encoding.
 The scope-independent congruence solver is reused without alteration.
 Validation runs before clause processing, including on rejected clauses.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

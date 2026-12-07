@@ -1,8 +1,12 @@
-import PsHeapCosts
+module
+
+public import PsHeapCosts
 
 /-! Ripple-carry heap addresses with an extensible little-endian register.
 Each flipped bit costs one visit, including the write of a new high bit.
 Decoding the presented address for a Nat reference is outside this meter. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

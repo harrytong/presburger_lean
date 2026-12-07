@@ -1,7 +1,12 @@
-import PsTermEncodingCosts
+module
+
+public import PsTermEncodingCosts
 
 /-! Counts constructed formula and term token cons cells. Numeric packing and
 the separate list of numeric proof words have their own cost measures. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 

@@ -1,9 +1,13 @@
-import PsCheckerExpansion
+module
+
+public import PsCheckerExpansion
 
 /-! Expansion-site costs across bounded ascending proof search. The separate
 builder uses CheckerExpansion.observe on each query. The second interpreter
 charges one up-front expansion for a decoded target and supplies its expanded
 syntax to every comparison. Certificate-leaf builds are still separate. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

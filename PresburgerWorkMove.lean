@@ -1,8 +1,13 @@
-import PresburgerTapeWrite
+module
+
+public import PresburgerTapeWrite
 
 /-! The work-tape part of a moving transition. The unguarded formula may
 return the first mask beyond the segment. The segment guard requires that
 the new position can be scanned in the same packed segment. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

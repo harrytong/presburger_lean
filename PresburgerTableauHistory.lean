@@ -1,8 +1,13 @@
-import PresburgerTableauTransition
+module
+
+public import PresburgerTableauTransition
 
 /-! A closed history sentence with five existential packed words. Existence at every
 checked time and universal testing of all adjacent readings enforce consistency
 even when a supplied register word marks several columns in one row. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

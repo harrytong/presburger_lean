@@ -1,7 +1,12 @@
-import PresburgerControllerMove
+module
+
+public import PresburgerControllerMove
 
 /-! Physical execution of a complete marked simulation. The initializer and the
 controller share one work tape and one finite control. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

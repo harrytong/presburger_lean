@@ -1,8 +1,12 @@
-import PsGraphCheckerCosts
+module
+
+public import PsGraphCheckerCosts
 
 /-! Before checking a certificate, compute the cell dimensions of the comparisons
 on its full proof tree. The calculation uses only syntax and counts. An arbitrary
 natural-valued charge on dimensions gives a bound even on failing checks. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

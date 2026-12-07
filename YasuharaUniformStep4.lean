@@ -1,10 +1,15 @@
-import YasuharaUniformStep3
-import YasuharaStep4Computability
+module
+
+public import YasuharaUniformStep3
+public import YasuharaStep4Computability
 
 /-!
 Scope-uniform Step 4 preserves the exact candidate guards and Cartesian order.
 Raw representations have the same numeric encodings as their scoped originals.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

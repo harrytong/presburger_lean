@@ -1,7 +1,12 @@
-import PresburgerSearchOccurrenceAlignment
+module
+
+public import PresburgerSearchOccurrenceAlignment
 
 /-! Identify the word deposited by the physical matrix traversal with the
 compact conversion consumed by the search machine. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

@@ -1,5 +1,7 @@
-import PsProofCertificates
-import YasuharaCompletion
+module
+
+public import PsProofCertificates
+public import YasuharaCompletion
 
 /-!
 Explicit derived rules for the original Ps Hilbert calculus. Local assumptions
@@ -7,6 +9,9 @@ are discharged by a syntactic deduction theorem; local generalization is not a
 constructor. Every exported proof ends in the existing Provable relation.
 No standard-Nat truth-to-proof rule or arithmetic completeness is assumed.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

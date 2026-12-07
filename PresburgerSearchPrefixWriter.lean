@@ -1,7 +1,12 @@
-import PresburgerSearchNodeSpace
+module
+
+public import PresburgerSearchNodeSpace
 
 /-! A physical first pass of compact prenex conversion, and the handoff from an
 ordinary forward bit writer to a simulated search on its complete output. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

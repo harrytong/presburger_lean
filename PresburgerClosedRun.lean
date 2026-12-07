@@ -1,8 +1,13 @@
-import PresburgerPackedRun
+module
+
+public import PresburgerPackedRun
 
 /-! Supply the exclusive mask limit inside a closed sentence. Starting at 2,
 a chain of 2^k squarings ends at 2^(radix k). A selector tests the two halves
 of the chain with one occurrence of the shorter arithmetic formula. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

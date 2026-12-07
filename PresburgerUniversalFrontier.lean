@@ -1,9 +1,14 @@
-import PresburgerUniversalInit
+module
+
+public import PresburgerUniversalInit
 
 /-! Advance the scratch frontier by one logical slot during reclamation.
 The scanner leaves the source head at the opcode and the work head on the
 counter terminator. Drain the counter, install the next tag, and reuse the
 zero-rank cleaner to return to the executor. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

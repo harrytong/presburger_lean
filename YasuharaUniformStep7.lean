@@ -1,10 +1,15 @@
-import YasuharaUniformStep6
-import YasuharaStep7Computability
+module
+
+public import YasuharaUniformStep6
+public import YasuharaStep7Computability
 
 /-!
 Uniform Step 7: ordered admissible-residue refinement retains the multiplication image.
 The previous output encoding and all original branch data are preserved.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

@@ -1,4 +1,6 @@
-import OriginalLanguage
+module
+
+public import OriginalLanguage
 
 /-!
 Finite-alphabet encodings of the original equality-only language.
@@ -9,6 +11,8 @@ rejects references outside the current environment. A re-encoding check makes
 acceptance canonical. No claim of formal Turing-machine computability is made
 by this module; that remains a separate theorem to construct.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

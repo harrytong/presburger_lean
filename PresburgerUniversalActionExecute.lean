@@ -1,9 +1,14 @@
-import PresburgerUniversalActionRead
+module
+
+public import PresburgerUniversalActionRead
 
 /-! Interpret a selected row with one fixed program. The physical input is the
 description; the marked work tape carries the simulated input and work memory.
 Entry requires the physical work head on its marker, and the logical left-end
 bit in the entry control. The logical next state stays on the description tape. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,6 +1,8 @@
-import PsProofSearch
-import PsCompleteness
-import YasuharaComplexity
+module
+
+public import PsProofSearch
+public import PsCompleteness
+public import YasuharaComplexity
 
 /-!
 Certificate budgets for the existing verifier. A b-bit budget permits the
@@ -9,6 +11,9 @@ encoding. Proof tree nodes, prefix words and packed binary codes are distinct
 measures. The budget is an effective worst-case bound by finite testing and
 total minimization.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

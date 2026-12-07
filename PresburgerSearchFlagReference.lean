@@ -1,6 +1,11 @@
-import PresburgerSearchRenamedAtom
+module
+
+public import PresburgerSearchRenamedAtom
 
 /-! Append a reference to a slot introduced by the current source constructor. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

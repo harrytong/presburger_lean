@@ -1,4 +1,6 @@
-import Presburger
+module
+
+public import Presburger
 
 /-!
 # Yasuhara's nine-step procedure: Step 1
@@ -12,6 +14,8 @@ This is a new staged construction, not a call to Paper.eliminate or toElementary
 Semantic correctness only: Ps derivations and Steps 2–9 remain separate.
 Lean compilation and the configured axiom audit are required before acceptance.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 2048

@@ -1,6 +1,11 @@
-import PresburgerSearchAtomicTemplate
+module
+
+public import PresburgerSearchAtomicTemplate
 
 /-! Input-driven physical traversal of a closed formula in prefix notation. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

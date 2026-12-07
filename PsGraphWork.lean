@@ -1,8 +1,12 @@
-import PsDeferredTarget
+module
+
+public import PsDeferredTarget
 
 /-! Unit-weight expansion events across a certificate search. The five
 charges count address bit reads, increment visits, reference-stack reads and
 pushes, and stored child links. Terms are existing payloads. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

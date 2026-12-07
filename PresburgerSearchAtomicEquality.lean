@@ -1,6 +1,11 @@
-import PresburgerSearchTermMarker
+module
+
+public import PresburgerSearchTermMarker
 
 /-! Interpret both operands of an original equality in the same physical accumulator. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8192

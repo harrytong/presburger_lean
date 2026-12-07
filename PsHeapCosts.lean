@@ -1,8 +1,12 @@
-import PsExpansionCosts
+module
+
+public import PsExpansionCosts
 
 /-! Heap address generation for the scope-indexed expansion machine.
 The scan meter counts one visit for each existing cons cell when assigning
 an address. The alternative builder threads the next unused address. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

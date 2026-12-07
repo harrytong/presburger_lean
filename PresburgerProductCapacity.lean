@@ -1,8 +1,13 @@
-import PresburgerCorrectedProduct
+module
+
+public import PresburgerCorrectedProduct
 
 /-! A quantitative range for the corrected multiplication formula.
 The proof compares a central binomial coefficient with a power of the lcm of
 the small primes. All sizes and bounds are natural numbers. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

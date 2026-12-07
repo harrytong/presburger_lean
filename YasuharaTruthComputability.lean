@@ -1,5 +1,7 @@
-import YasuharaUniformFinish
-import YasuharaOriginal
+module
+
+public import YasuharaUniformFinish
+public import YasuharaOriginal
 
 /-!
 Closed truth decisions through the explicit Yasuhara nine-step route.
@@ -8,6 +10,9 @@ sentence checkers. Numeric interfaces retain canonical input guards and make
 invalid input distinct from false truth before forming total characteristic functions.
 No alternative eliminator or alternative truth checker is invoked.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

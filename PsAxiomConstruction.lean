@@ -1,4 +1,6 @@
-import PsFormulaOperations
+module
+
+public import PsFormulaOperations
 
 /-!
 Primitive-recursive construction of every existing logical and arithmetic
@@ -7,6 +9,9 @@ The original axiom predicates, certificate checker, and numeric encodings
 are unchanged. Packed-witness dispatch and whole-certificate traversal are
 separate obligations. 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000

@@ -1,4 +1,6 @@
-import PsSyntacticSubstitution
+module
+
+public import PsSyntacticSubstitution
 
 /-!
 A named Hilbert presentation and its forward translation into PsCalculus.
@@ -9,6 +11,9 @@ assignment. Abbreviations are expanded before entering a derivation.
 No reverse proof translation or Ps arithmetic-axiom correspondence is claimed.
 Lean compilation and kernel axiom inspection are pending.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

@@ -1,4 +1,6 @@
-import YasuharaLiteralComputability
+module
+
+public import YasuharaLiteralComputability
 
 /-!
 Primitive recursiveness of the unchanged explicit Yasuhara Step 1 normalizer.
@@ -7,6 +9,9 @@ literal replacement and Cartesian distribution. Every classification fixes n;
 fuel, the QF input and polarity remain inputs. No alternative DNF normalizer
 or complete eliminator is called. Lean compilation is pending local audit.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000

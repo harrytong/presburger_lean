@@ -1,10 +1,15 @@
-import YasuharaQFRenaming
+module
+
+public import YasuharaQFRenaming
 
 /-!
 Primitive-recursive representation and exact renaming of historical Prenex.
 A Boolean list stores the outer-to-inner prefix (false = exists, true = forall).
 The matrix uses the existing QF token encoding at scope n + prefix length.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

@@ -1,8 +1,12 @@
-import PsDenseGraphChecker
+module
+
+public import PsDenseGraphChecker
 
 /-! Dense graph equality with encoded term fields. Preparation emits the token
 words once per input heap for each reached table. A token test compares two
 nonempty list heads. Word lengths below specify output volume. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

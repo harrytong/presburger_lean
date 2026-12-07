@@ -1,11 +1,16 @@
-import YasuharaStep7Computability
-import YasuharaStep8
+module
+
+public import YasuharaStep7Computability
+public import YasuharaStep8
 
 /-!
 Primitive recursiveness of the unchanged Step 8 at each fixed finite scope.
 A positive-expression representation uses the existing Formula token encoding.
 The corrected window is constructed exactly, including offsets 1 through N.
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

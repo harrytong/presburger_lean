@@ -1,8 +1,13 @@
-import PresburgerSearchAdder
+module
+
+public import PresburgerSearchAdder
 
 /-! Stage two adjacent binary words in alternating cells of a fresh row.
 The same shuttle copies either lane, crossing one intervening delimited
 field, which is empty on the second pass. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000

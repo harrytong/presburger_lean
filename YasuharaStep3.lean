@@ -1,4 +1,6 @@
-import YasuharaStep2
+module
+
+public import YasuharaStep2
 
 /-!
 # Explicit Yasuhara Step 3
@@ -10,6 +12,8 @@ Bounds are scaled and shifted to one common coefficient AND residual term.
 This implements Step 3's intermediate output, without eliminating x.
 No existing quantifier eliminator is invoked. Semantic proofs only.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

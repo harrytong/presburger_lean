@@ -1,4 +1,6 @@
-import PsAxiomProcessing
+module
+
+public import PsAxiomProcessing
 
 /-!
 Primitive-recursive term substitution/renaming on the existing token syntax,
@@ -8,6 +10,9 @@ encoding equations. No semantic oracle or full-checker computability is assumed.
 Formula substitution beneath binders remains a separate obligation.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000

@@ -1,4 +1,6 @@
-import CanonicalSyntaxComputability
+module
+
+public import CanonicalSyntaxComputability
 
 /-!
 Representation bridge for Original.Syntax n.
@@ -7,6 +9,8 @@ The Primcodable obligation is proved using the already verified canonical
 token decoder; it does not assume computability of syntax or truth checking.
 
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

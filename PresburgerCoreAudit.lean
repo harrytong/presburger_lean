@@ -1,7 +1,12 @@
-import DecidabilityCapstone
-import PsPackingFullAdders
+module
+
+public import DecidabilityCapstone
+public import PsPackingFullAdders
 
 /-! Endpoints for the historical correspondence and final cost checkpoint. -/
+
+@[expose] public section
+
 set_option pp.explicit true
 
 -- Presburger.lean

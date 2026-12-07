@@ -1,8 +1,13 @@
-import PresburgerTableauConfiguration
+module
+
+public import PresburgerTableauConfiguration
 
 /-! Check an adjacent pair in an encoded history. The row readers are applied
 to arbitrary candidate configuration sequences. The transition test reuses the
 finite-control tick, including its work-segment guard and terminal convention. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 6000000

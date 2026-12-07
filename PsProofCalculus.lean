@@ -1,4 +1,6 @@
-import PsLogicalFoundations
+module
+
+public import PsLogicalFoundations
 
 /-!
 Scoped Hilbert proof calculus following Yasuhara pp. 200, 223, 236.
@@ -12,6 +14,9 @@ presentation, first-order completeness, and Ps completeness are NOT claimed.
 See README_PS_CALCULUS.md for the exact representation choices.
 
 -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

@@ -1,4 +1,6 @@
-import TermParserComputability
+module
+
+public import TermParserComputability
 
 /-!
 Stage 3b: uniform primitive recursiveness of the encoded term parser.
@@ -7,6 +9,8 @@ Fuel iterates a primitive-recursive table update. Table correctness transfers
 the result to the existing parser, with fuel, scope, and input all varying.
 This draft awaits Lean compilation. No running-time bound is claimed.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

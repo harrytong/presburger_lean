@@ -1,9 +1,14 @@
-import PresburgerUniversalFrontier
+module
+
+public import PresburgerUniversalFrontier
 
 /-! A fixed one-work-tape interpreter with a return edge. A move register
 executes the decoded instruction and enters register zero, where the same
 controller senses the next pair. The source head retains the unary state field.
 A halt at a row opcode remains an ordinary terminal verdict. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 6000000

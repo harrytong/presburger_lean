@@ -1,8 +1,13 @@
-import PresburgerPackedTick
+module
+
+public import PresburgerPackedTick
 
 /-! Exact power-of-two iteration inside a fixed work segment. Each level
 chooses a midpoint and tests two selected pairs with one recursive occurrence.
 The mask limit is passed unchanged to both halves. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

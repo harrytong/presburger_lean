@@ -1,7 +1,12 @@
-import PresburgerSearchStack
+module
+
+public import PresburgerSearchStack
 
 /-! Use a complete child quantifier search as a tape-restoring service of
 its enclosing binder. Both truth values take a linear cleanup path. -/
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
