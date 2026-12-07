@@ -1,0 +1,566 @@
+% Presburger's Theorem -- Yu Tong
+% Visual transcription of the thirteen scanned PDF pages (cover + pp. 1--12).
+% The PDF's OCR text layer is not used for this transcription.
+% Original mathematical statements, including apparent typographical errors,
+% are retained. Comments beginning TRANSCRIPTION identify notable examples.
+% Compile with: pdflatex presburgers_theorem.tex (twice).
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in,top=0.7in,bottom=0.7in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{mathptmx}
+\usepackage{helvet}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Presburger's Theorem: A Theory of Decidability of Addition on Natural Numbers},pdfauthor={Yu Tong}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlist{nosep,leftmargin=1.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\NN}{\mathscr{N}}
+\newcommand{\PP}{\mathscr{P}}
+\newcommand{\SSS}{\mathscr{S}}
+\newcommand{\CC}{\mathscr{C}}
+\newcommand{\num}[1]{\underline{#1}}
+\newcommand{\TRUE}{\mathrm{TRUE}}
+\newcommand{\heading}[1]{\par\bigskip{\sffamily\Large\bfseries #1}\par\medskip}
+\newcommand{\step}[1]{\par\medskip\textbf{\textit{Step #1}}\par}
+\newcommand{\statement}[2]{\par\medskip\textbf{\textit{#1}} #2\par}
+\newcommand{\proofstart}{\par[\textsc{Proof}]\par}
+\newcommand{\proofend}{\par\hfill\ensuremath{\blacksquare}\par}
+\newcommand{\sourcepage}[1]{\newpage\label{source-page-#1}}
+\newcommand{\val}[2]{\PP_{#1}(#2)}
+\newcommand{\tru}{\mathrm{true}}
+\begin{document}
+
+% Scan page 1: cover.
+\begin{titlepage}
+\thispagestyle{empty}
+{\sffamily\Large Department of Computer Science $\bullet$ Rutgers University\par}
+\vspace*{2.0in}
+\begin{center}
+{\sffamily\bfseries\LARGE PRESBURGER'S THEOREM\par}
+\vspace{0.2in}
+{\sffamily\large A Theory of Decidability of Addition on Natural Numbers\par}
+\end{center}
+\vspace{1.8in}
+\begin{flushright}\large\bfseries Yu Tong\end{flushright}
+\end{titlepage}
+\setcounter{page}{1}
+
+% Scan page 2: printed page 1.
+\label{source-page-1}
+\heading{Introduction}
+It is well known that the first order theory of arithmetic is not decidable. Formally, we can define a first order language for arithmetic, $L_N$, which has the constant symbol $0$, function symbols $S$, $+$, $\times$, and predicate constant $=$. We also have the \textit{standard model} $\NN$ for this language. Namely, the universe is the natural numbers $N=\{0,1,2,\ldots\}$, the interpretation of $S$ is plus one, the rest interpretation: $0$ is zero, $+$ is addition, $\times$ is multiplication, $=$ is equality. The \textit{first order theory of $\NN$} is the set of all sentences in language $L_N$ that are true in $\NN$; we call this set $\TRUE\NN$. $\TRUE\NN$ is the first order theory of arithmetic, we know it is not a recursive set, or in another word, it is not decidable, i.e., there does not exist a Turing machine (Tm) such that for any sentence (closed formula) of $L_N$, the Tm will compute for a while, then stop and say ``yes'' if it belongs to $\TRUE\NN$ or ``no'' if not. Furthermore $\TRUE\NN$ is not even a recursively enumerable set. We also know that if the first order theory of $\NN$ is recursively axiomatizable, then it is recursive. Upon these results, we can easily come up with the conclusion: the first order theory of $\NN$ is not recursively axiomatizable. This is a neat approach to the famous \textit{G\"odel's Incompleteness Theorem}.
+
+However, when we get rid of $\times$ in our first order language $L_N$, call it $L_n$, of course we also get rid of multiplication in the structure (model) $\NN$, name it $\PP$. In this case, the conclusion is totally different: the arithmetic that only has addition on the natural numbers, call it $\TRUE\PP$ known as Presburger arithmetic, is decidable.
+
+In the following several pages, we will reveal the profound proof made by M.~Presburger in 1929\cite{presburger}. The presentation here is based on the elegant presentation in Ann Yasuhara~\cite{yasuhara} (1971, pp.~285--295). If you are good at German, you can also refer to Hilbert-Bernays~\cite{hilbert} (1934, pp.~359--368 or 1968, pp.~368--377). At the end, we will discuss the proof of a lower bound on the complexity of the decision procedure that determines Presburger arithmetic, the detail proof of this part can be found in Michael J.~Fisher's paper\cite{fischer} (1974); and we will also discuss the proof of an upper bound for the decision procedure on Presburger arithmetic, please refer to Jeanne Ferrante's book\cite{ferrante} (1979) for details.
+
+\vfill
+\heading{Definitions}
+Let $L_n$ be the first order language that has
+\begin{quote}
+\begin{tabular}{@{}ll@{}}
+constant symbol: & $0$\\
+variable symbols: & $x_1,x_2,x_3,\ldots$\\
+function symbols: & $S,+$\\
+predicate symbol: & $=$\\
+logic connectives: & $(,\,),\land,\lor,\neg,\to,\leftrightarrow,\forall,\exists$
+\end{tabular}
+\end{quote}
+Let $\SSS$ be the set of all closed formulas (sentences) of $L_n$.
+
+And $\PP=\langle\text{natural numbers};\text{zero};\text{plus one, addition};\text{equality}\rangle$ be the structure for $L_n$ in obvious way.
+
+We abbreviate some terms and formulas in $L_n$ as following:
+\begin{enumerate}[label=\arabic*.]
+\item Abbreviate closed term (\textit{numeral}) $S(0)$ as $\num{1}$, $S(S(0))$ as $\num{2}$, similarly, we may have abbreviation $\num{k}$, $\num{n}$, etc.
+\end{enumerate}
+
+\sourcepage{2}
+% Scan page 3: printed page 2.
+\begin{enumerate}[label=\arabic*.,start=2]
+\item Abbreviate $x+x+\cdots+x$, that has $n$ occurences of variable $x$, as $\num{n}x$.
+\item Abbreviate $\num{k}+\num{k}+\cdots+\num{k}$, that has $n$ occurences of numeral $\num{k}$, as $\num{nk}$.
+% TRANSCRIPTION: the scan prints s+x=t in the definition of strict <.
+\item Abbreviate $(\exists x)(s+x=t)$ as $s<t$.
+\item Abbreviate $(\exists x)((t=s+\num{n}x)\lor(s=t+\num{n}x))$ as $s\equiv t\pmod{\num{n}}$.
+\end{enumerate}
+
+We define \textit{elementary formula} as following: for any terms $s$ and $t$ and numeral $\num{n}$, let $(s<t)$ and $(s\equiv t\pmod{\num{n}})$ be \textit{elementary atomic formulas}. Any elementary atomic formula is an \textit{elementary formula} and if $A$ and $B$ are elementary formulas, then $(A\lor B)$ and $(A\land B)$ are elementary formulas, and nothing else.
+
+According to the above definition of elementary formula, elementary formulas have no quantifiers, but may have free variables, i.e., the terms in elementary formulas are not necessary to be ground terms.
+
+Let $\CC$ be the set of all the closed elementary formulas in $L_n$.
+
+Define two formulas $A$ and $B$ to be $\PP$-\textit{equivalent} if and only if $(A\leftrightarrow B)$ is true in $\PP$. Notice the fact that $A$ and $B$ are $\PP$-equivalent if and only if for any assignment $\eta$, $\PP_\eta(A)=\PP_\eta(B)$ in $\PP$.
+
+\vspace{0.25in}
+\heading{Goal}
+The principal goal of this essay is to show that the set of sentences of $L_n$ that are true in $\PP$ is decidable, i.e., it is a recursive set; or in another word, there is a Turing machine Tm, for any closed formula $A\in\SSS$, Tm takes $A$ as input, computes for finite steps and stops, outputs ``yes'' if $A$ is true in $\PP$, or ``no'' if not so.
+
+To achieve this goal, first we will show there is a Tm that can decide any closed elementary formula. Then we will show there is a procedure that for any closed formula $A\in\SSS$, it returns a closed elementary formula $A^*\in\CC$ such that $A$ is true in $\PP$ if and only if $A^*$ is true in $\PP$, i.e. $A$ and $A^*$ are $\PP$-equivalent. We can also view this procedure as a mapping $*:\SSS\to\CC$. The major part of the procedure is so-called ``elimination of quantifiers'', which is distinctly different from the method of eliminating quantifiers in \textit{Skolem Normal Form Theorem}.
+
+Recall Skolem Normal Form Theorem, Let $\varphi$ be a sentence in pnf on a first order language $L$ and $\mathscr{M}$ be a structure for $L$. Then there is a language $L'\supset L$ and a structure $\mathscr{M}'$ extending $\mathscr{M}$ and a sentence $\varphi'$ on $L'$ which is the Snf of $\varphi$ such that $\mathscr{M}'\models\varphi'$ iff $\mathscr{M}\models\varphi$. In our procedure, we will not introduce new functions and will not enlarge the language $L_n$, and the quantifiers are eliminated by refering to the knowledge we have about the structure $\PP$.
+
+Here we just briefly describe how the procedure works before we discuss the detail proof in following sections. Given a formula $(\exists x)B$, where $B$ is quantifier-free, the procedure will obtain an elementary formula $C$ in which $x$ does not occur such that $((\exists x)B\leftrightarrow C)$ is true in $\PP$. On any sentence $A$, there is a sentence $A'$ in prenex normal form which is logically equivalent to $A$; there is a sentence $A''$ obtained by replacing all $(\forall x)$ in $A'$ by $\neg(\exists x)\neg$, obviously $A'$ and $A''$ are logically equivalent, and there is no universal quantifiers appear in $A''$. There is a sentence $A'''$ logically equivalent to $A''$ with the same prefex of existential quantifiers such that the scope of the rightmost existential quantifier is in disjunctive normal form, thus $A'''$ is of the form $(\ldots(\exists x)B)$, replace $(\exists x)B$ in $A'''$ by $C$, such that $x$ does not occur in $(\ldots C)$. If there is any other quantifier in $(\ldots C)$, say $(\ldots(\exists x')B')$, we can repeat applying the procedure to $(\exists x')B'$ until we get a quantifier-free closed elementary formula; that formula is $A^*$.
+
+\sourcepage{3}
+% Scan page 4: printed page 3.
+\heading{Preliminaries}
+Let's begin with some facts, lemmas and theorems that will be useful hereafter. Since our procedure will obtain a closed elementary formula of $L_n$, the following theorem is important.
+
+\statement{Theorem 1}{The set of closed elementary formulas of $L_n$ that are true in $\PP$ is decidable.}
+\proofstart
+As we know an automata can look at a string, and decide whether or not it is a closed atomic elementary formula or a closed elementary formula or neither. This is a simple syntactic analysis. And a Turing machine is much more powerful than an automata, so a Turing machine can carry out such job without problem. Let's define a Turing machine Tm:
+\begin{quote}
+On an input string,
+\begin{description}[leftmargin=1.3em,labelindent=0pt,font=\normalfont]
+\item[if] it is a closed elementary atomic formula of form $(\num{s}<\num{t})$ then the Tm will start on a blank tape, move right $s$ tape squares and write down symbol X on these squares, then move left $s$ squares to return the starting square; move right $t$ squares, if current square is blank then output ``yes'' else output ``no''
+\item[else if] it is a closed elementary atomic formula of form $(\num{s}\equiv\num{t}\pmod{\num{n}})$ then the Tm will start on two blank tapes, write down symbol X on $n$ consecutive tape squares on one tape1 as a ruler, and move head1 back to the start of the tape1; write down symbol S on $s$ consecutive tape squares on tape2, and then write down symbol T on $t$ consecutive tape squares on tape2, move head2 back to the start of tape2. Move heads simultaneously, i.e., move head1 right one square and move head2 right one square, except these cases: if head1 moves across the end of the ruler it will move back $n$ to the start of the ruler; if head2 reaches the end of S squares, head1 will write down symbol Y on current square and move head back to the start of the ruler. When head2 moves across the end of T squares, if head1 reads symbol Y then output ``yes'' else output ``no''
+\item[else if] it is a closed elementary formula of form $(A\land B)$ then call Tm recursively on $A$ and $B$, if both of the outputs are ``yes'' then output ``yes'' else ouput ``no''
+\item[else if] it is a closed elementary formula of form $(A\lor B)$ then call Tm recursively on $A$ and $B$, if one of the outputs is ``yes'' then output ``yes'' else ouput ``no''
+\item[else] output ``not a closed elementary formula''.
+\end{description}
+\end{quote}
+For any closed elementary formula that is true in $\PP$ as input, our Tm will output ``yes''; for any closed elementary formula that is false in $\PP$ as input, our Tm will output ``no''. So the set of closed elementary formula of $L_n$ that are true in $\PP$ is decidable.
+\proofend
+
+Since we will obtain a corresponding closed elementary formula from any given closed formula by replacing some parts of the original formula with $\PP$-equivalent sub-formulas, we need following results to assure us that the closed elementary formula we will finally get, is $\PP$-equivalent to the original given closed formula.
+
+\statement{Lemma 1}{If $A$ and $B$ are $\PP$-equivalent, then $(Q_1x_1)\cdots(Q_nx_n)A$ is true in $\PP$ if and only if $(Q_1x_1)\cdots(Q_nx_n)B$ is true in $\PP$, where the $Q_i$ are either existential or universal quantifiers.}
+\proofstart
+By induction on the number of quantifiers,
+
+$n=0$, $A$ and $B$ are $\PP$-equivalent, means $A$ is true in $\PP$ if and only if $B$ is true in $\PP$.
+
+Suppose the lemma holds for those formulas with less than $n$ quantifiers, show $(Q_1x_1)\cdots(Q_nx_n)A$ is true in $\PP$ iff $(Q_1x_1)\cdots(Q_nx_n)B$ is true in $\PP$.
+
+\sourcepage{4}
+% Scan page 5: printed page 4.
+Let $A'=(Q_2x_2)\cdots(Q_nx_n)A$, $B'=(Q_2x_2)\cdots(Q_nx_n)B$. By I.H., $A'$ is true in $\PP$ iff $B'$ is true in $\PP$.
+
+\textbf{case 1.} $(Q_1x_1)$ is $(\forall x_1)$
+
+By definition, $(\forall x_1)A'$ is true in $\PP$ $\Leftrightarrow$ for any assignment $\eta$, $\PP_\eta(\forall x_1)A'$ is true in $\PP$ iff for every assignment $\eta'$, $\eta\equiv_1\eta'$ and $\PP_{\eta'}A'$ is true in $\PP$ $\Leftrightarrow$ (by I.H.) for any assignment $\eta$, $\PP_\eta(\forall x_1)B'$ is true in $\PP$ iff for every assignment $\eta'$, $\eta\equiv_1\eta'$ and $\PP_{\eta'}B'$ is true in $\PP$ $\Leftrightarrow$ $(\forall x_1)B'$ is true in $\PP$.
+
+\textbf{case 2.} $(Q_1x_1)$ is $(\exists x_1)$
+
+Similarly, we can show $(\exists x_1)A'$ is true in $\PP$ iff $(\exists x_1)B'$ is true in $\PP$.
+\proofend
+
+% TRANSCRIPTION: condition (ii) says B, although (iii) replaces A by B.
+\statement{Fact 1}{If (i) $A$ and $B$ are $\PP$-equivalent formulas, (ii) $B$ is a sub-formula of formula $C$, and (iii) $D$ is a formula obtained from $C$ by replacing an occurence of $A$ by $B$, then $C$ and $D$ are $\PP$-equivalent.}
+
+In order to eliminate quantifiers, we need following knowledge of natural numbers:
+
+The \textit{least common multiple} (l.c.m.) of two numbers $m$ and $n$ is defined to be the smallest number $k$ such that $m\mid k$, and $n\mid k$. The \textit{greatest common divisor} of two numbers $m$ and $n$, written as $(m\ n)$, is the largest number $k$, such that $k\mid m$, and $k\mid n$.
+
+Let $n>0$ be a fixed integer, we define $a\equiv b\pmod n$ if $n\mid(a-b)$.
+
+\statement{Fact 2}{If $k\mid mn$ and $k$ and $m$ are mutually prime, then $k\mid n$.}
+\statement{Fact 3}{The l.c.m. of $m$ and $n$ is $mn/(m,n)$.}
+
+We define $h\in N$ is a solution of the congruence $kx+m\equiv m'\pmod n$ iff $kh+m\equiv m'\pmod n$.
+
+\statement{Fact 4}{$h\in N$ is a solution of the congruence $kx+m\equiv m'\pmod n$ iff it is a solution of the congruence $kx\equiv(m'+(n-1)m)\pmod n$.}
+
+\statement{Lemma 2}{$h\in N$ is a solution of the pair of congruence $k_1x\equiv m_1\pmod{n_1}$ and $k_2x\equiv m_2\pmod{n_2}$ iff it is a solution of the pair of congruence $n_2'k_1x\equiv n_2'm_1\pmod n$ and $n_1'k_2x\equiv n_1'm_2\pmod n$, where $n$ is the l.c.m. of $n_1$ and $n_2$ and $n_i=n_i'(n_1,n_2)$, $i=1,2$.}
+\proofstart
+$h\in N$ is a solution of the pair of congruence $k_1x\equiv m_1\pmod{n_1}$ and $k_2x\equiv m_2\pmod{n_2}$, by definition, iff $n_1\mid(k_1h-m_1)$ and $n_2\mid(k_2h-m_2)$; let $n$ be the l.c.m. of $n_1$ and $n_2$, by Fact 3, $n=n_1n_2/(n_1,n_2)$, let $n_1=n_1'(n_1,n_2)$, $n_2=n_2'(n_1,n_2)$, then we have $n\mid n_2'(k_1h-m_1)$ and $n\mid n_1'(k_2h-m_2)$, by definition again, iff $h$ is a solution of the pair of congruence $n_2'k_1x\equiv n_2'm_1\pmod n$ and $n_1'k_2x\equiv n_1'm_2\pmod n$, where $n$ is the l.c.m. of $n_1$ and $n_2$ and $n_i=n_i'(n_1,n_2)$, $i=1,2$.
+\proofend
+
+\statement{Lemma 3}{$h\in N$ is a solution of the pair of congruence $k_1x+m_1\equiv m_1'\pmod n$ and $k_2x+m_2\equiv m_2'\pmod n$ iff it is a solution of the pair of congruence $k_1x+m_1\equiv m_1'\pmod n$ and $(k_2-k_1)x+m_2+m_1'\equiv m_2'+m_1\pmod n$, where $k_2>k_1$.}
+\proofstart
+
+\sourcepage{5}
+% Scan page 6: printed page 5.
+% TRANSCRIPTION: the intermediate divisibility expression is as printed.
+By definition, $h\in N$ is a solution of the pair of congruence $k_1x+m_1\equiv m_1'\pmod n$ and $k_2x+m_2\equiv m_2'\pmod n$ iff $n\mid(k_1h+m_1-m_1')$ and $n\mid(k_2h+m_2-m_2')$, so we have $n\mid(k_1h-k_2h+m_2'+m_1-m_2'-m_1')$; by definition again, iff $h$ is a solution of the pair of congruence $k_1x+m_1\equiv m_1'\pmod n$ and $(k_2-k_1)x+m_2+m_1'\equiv m_2'+m_1\pmod n$, where $k_2>k_1$.
+\proofend
+
+\medskip
+By \textbf{\textit{Fact 4}} we can easily obtain:
+\statement{Fact 5}{For any pair of congruences $k_ix\equiv m_i\pmod n$, $i=1,2$, there is a pair of congruences $kx+m_i'\equiv m_i''\pmod n$, $i=1,2$, such that $h\in N$ is a solution of the first pair iff it is a solution of the second pair.}
+
+As a corollary of \textbf{\textit{Lemma 3}}, we can get:
+% TRANSCRIPTION: mixed primed/unprimed m's in Fact 6 are in the scan.
+\statement{Fact 6}{$h\in N$ is a solution of the pair of congruences $kx+m_i'\equiv m_i''\pmod n$, $i=1,2$, iff it is a solution of the congruence $kx+m_1'\equiv m_1''\pmod n$ and the congruence $(m_2+m_1')\equiv(m_2'+m_1)\pmod n$ holds.}
+
+Recall that it is a theorem of number theory that there exist integers $a$ and $b$, such that $am+bn=(m,n)$, then
+\statement{Fact 7}{The equation $kx+ny=m$ has a solution iff $(k,n)\mid m$.}
+
+As a corollary of \textbf{\textit{Fact 7}}, the following fact will be very useful.
+\statement{Fact 8}{The congruence $kx\equiv m\pmod n$ has a solution iff $(k,n)\mid m$.}
+
+Now we can give an algorithm which operates on a set of congruences
+\[
+C=\{k_ix\equiv m_i\pmod n\mid 1\leq i\leq q\}
+\]
+so as to end in one of following two ways: (1) if $C$ has a solution, the algorithm produces another set $Q$ of $q$ congruences, one of them in the form $kx\equiv m\pmod n$, and the $(q-1)$ others in the form $k_i'\equiv m_i'\pmod{n_i'}$ so that $h\in N$ is a solution of the set $C$ iff it is a solution of $kx\equiv m\pmod n$, and $k_i'\equiv m_i'\pmod{n_i'}$ is true, for $i=1,\ldots,q-1$; or (2) if $C$ has no solution, the algorithm says so.
+\begin{enumerate}[label=Step \arabic*.,leftmargin=3.4em,itemsep=5pt]
+\item Repeat apply \textbf{\textit{Lemma 2}} on $C$ until get $C^{(1)}=\{k_i^{(1)}x\equiv m_i^{(1)}\pmod n\}$, $i=1,\ldots,q$, such that $h\in N$ is a solution of $C$ iff it is a solution of $C^{(1)}$.
+\item Repeat apply \textbf{\textit{Fact 5}} on $C^{(1)}$ until get $C^{(2)}=\{k_i^{(1)}x+m_i^{(2)}\equiv m_i^{(3)}\pmod n\}$, $i=1,\ldots,q$, such that $h\in N$ is a solution of $C^{(1)}$ iff it is a solution of $C^{(2)}$.
+\item Apply \textbf{\textit{Fact 6}} on $C^{(2)}$ to get $C^{(3)}=\{kx\equiv m\pmod n;\ k_i'\equiv m_i'\pmod{n_i'},\ i=1,\ldots,q-1\}$, such that $h\in N$ is a solution of $C^{(2)}$ iff it is a solution of $C^{(3)}$.
+\item Apply \textbf{\textit{Fact 8}} on $C^{(3)}$, if $C^{(3)}$ has a solution, the algorithm outputs $C^{(3)}$ else outputs ``no solution''.
+\end{enumerate}
+
+\sourcepage{6}
+% Scan page 7: printed page 6.
+\heading{Elimination of Quantifiers}
+Let $\SSS$ be the set of all closed formulas in $L_n$, given $A\in\SSS$, to obtain $A^*$, at first we can find the \textit{existential normal form} of $A$ by the method discussed in pp.~2 of this essay; it is in the form of $(\ldots(\exists x)B)$. Carry out the following steps as many times as there are quantifiers in $A$.
+
+\step{1}
+(a) In $B$, make the following replacements as many times as they can apply:
+\begin{quote}
+replace $(r=s)$ by $(r<S(s)\land s<S(r))$;
+
+replace $\neg(r=s)$ by $(r<s\lor s<r)$;
+
+replace $\neg(r<s)$ by $(s<S(r))$;
+
+replace $\neg(r\equiv s\pmod{\num{k}})$ by
+\[
+\begin{aligned}
+&(r\equiv s+S(0)\pmod{\num{k}})\\
+&\quad\lor(r\equiv s+S(S(0))\pmod{\num{k}})\lor\cdots
+\lor(r\equiv s+S^{k-1}(0)\pmod{\num{k}}).
+\end{aligned}
+\]
+\end{quote}
+(b) Let the disjunctive normal form of the formula obtained in (a) be denoted by $B'$.
+
+Obviously, there is no negation symbols $(\neg)$ occur in $B'$, and $B'$ is a disjunction of conjunctions of elementary atomic formulas. $B$ and $B'$ are $\PP$-equivalent.
+
+\step{2}
+(a) For any term $t$ in $B'$ in which variable $x$ occurs, it must be in the form of
+\[
+x+\cdots+x+S^i(x)+\cdots+S^j(x)+\text{rest of $t$ without occurences of $x$}
+\]
+we can replace $S(x)$ by $x+S(0)$ as many times as there are occurences of $S^i(x)$ in $t$, and get $t'$ in the form of $\num{k}x+r$ where $r$ has no occurences of $x$, or in the form of $\num{k}x$.
+
+For all assignments $\varphi$, $\PP_\varphi(t)=\PP_\varphi(t')$.
+
+% TRANSCRIPTION: the m>n branch below omits r in the printed original.
+(b) Replace formulas of the form $(\num{k}x+r<\num{k}x+s)$ by $(r<s)$; replace formulas of the form $(\num{m}x+r<\num{n}x+s)$ by $\num{(m-n)}x<s$, if $m>n$ or by $r<\num{(n-m)}x+s$ if $m\leq n$.
+
+(c) Replace formulas of the form $(\num{k}x+r\equiv s\pmod{\num{n}})$ by $(\num{k}x\equiv t\pmod{\num{n}})$ where $t$ is $(s+\num{(n-1)}r)$. Replace formulas in the form of $(\num{k}x\equiv t\pmod{\num{n}})$ where $t$ is not a numeral, by
+\[
+\begin{aligned}
+&(t\equiv 0\pmod{\num{n}}\land(\num{k}x\equiv 0\pmod{\num{n}}))\lor\cdots\\
+&\qquad\lor(t\equiv\num{n-1}\pmod{\num{n}}\land(\num{k}x\equiv\num{n-1}\pmod{\num{n}})).
+\end{aligned}
+\]
+(d) Let $B''$ denote the formula in disjunctive normal form that obtained from $B'$ by applying \textbf{\textit{Step 2}} (a), (b), and (c) as many times as we can.
+
+It is easy to show that any conjunct of $B''$ in which $x$ occurs could only be in one of following three forms:
+\[
+\text{(i) }\num{k}x+r<t,\quad
+\text{(ii) }s<\num{k}x+r,\quad\text{or (iii) }\num{k}x\equiv\num{m}\pmod{\num{n}}
+\]
+where in (i) or (ii) $r$ may not appear.
+
+By interpretation in number thoery, the replacements we have made in \textbf{\textit{Step 2}} are equivalent to the originals. Thus, $B'$ and $B''$ are $\PP$-equivalent.
+
+\sourcepage{7}
+% Scan page 8: printed page 7.
+\step{3}
+Since we have $B''$, which is a disjunction of elementary formulas in one of the three forms above, we can deal with these simple formulas in this way:
+
+(a) Notice $(\num{k_1}x+r_1<s_1\land\num{k_2}x+r_2<s_2)$ is $\PP$-equivalent to
+\[
+\begin{aligned}
+&(\num{k_1}\num{k_2}x+(r_1\num{k_2}+r_2\num{k_1})<(s_1\num{k_2}+r_2\num{k_1}))\\
+&\quad\land(\num{k_1}\num{k_2}x+(r_1\num{k_2}+r_2\num{k_1})<(s_2\num{k_1}+r_1\num{k_2})).
+\end{aligned}
+\]
+By applying this fact, we can replace each conjunction of inequalities
+\[
+\bigwedge_{1\leq i\leq q}(\num{k_i}x+r_i<s_i)
+\quad\text{by conjunction}\quad
+\bigwedge_{1\leq i\leq q}(\num{k}x+r<t_i)
+\]
+where
+\[
+k=\prod_{1\leq i\leq q}k_i,\qquad
+r=\sum_{i=1}^{q}\left(r_i\prod_{j\ne i}k_j\right),\qquad
+t_i=r-r_i\prod_{j\ne i}k_j+s_i\prod_{j\ne i}k_j.
+\]
+And replace $\bigwedge_{1\leq i\leq q}(s_i<\num{k_i}x+r_i)$ by conjunction $\bigwedge_{1\leq i\leq q}(t_i<\num{k}x+r)$.
+
+(b) For each conjunction of congruences $\bigwedge_{1\leq i\leq q}(\num{k_i}x\equiv\num{m_i}\pmod{\num{n_i}})$, apply the algorithm on pp.~5,
+
+if $C=\{k_ix\equiv m_i\pmod{n_i}\mid 1\leq i\leq q\}$ has no solution, then replace the conjunction of congruences by $S(0)<0$ which will never be true in $\PP$, otherwise, the algorithm will produce a set of congruences $Q$, replace the conjunction of congruences $\bigwedge_{1\leq i\leq q}(\num{k_i}x\equiv\num{m_i}\pmod{\num{n_i}})$ by $\num{k}x\equiv\num{m}\pmod{\num{n}}$ where $(kx\equiv m\pmod n)\in Q$, and $h\in N$ that is a solution of $C$ iff it is a solution of $kx\equiv m\pmod n$.
+
+(c) Let the formula resulting from $B''$ according to \textbf{\textit{Step 3}} (a), (b) be denoted by $B'''$.
+
+Sure, $B''$ and $B'''$ are $\PP$-equivalent.
+
+\step{4}
+Before starting new replacements on $B'''$, let's look at the two formulas which are $\PP$-equivalent as below:
+\[
+\bigwedge_{1\leq i\leq q}(\num{k}x+r<t_i)
+\quad\text{and}\quad
+\bigvee_{1\leq j\leq q}\left(\bigwedge_{1\leq i\leq q}(t_j<S(t_i))\land(\num{k}x+r<t_j)\right).
+\]
+It is easy to understand why the formulas are $\PP$-equivalent in this way:
+\[
+\text{for }1\leq i\leq q,\quad\num{k}x+r<t_i\ \text{iff}\ \num{k}x+r<\min_{1\leq i\leq q}t_i.
+\]
+Similarly we have these two $\PP$-equivalent formulas:
+\[
+\bigwedge_{1\leq i\leq q}(t_i<\num{k}x+r)
+\quad\text{and}\quad
+\bigvee_{1\leq j\leq q}\left(\bigwedge_{1\leq i\leq q}(t_i<S(t_j))\land(t_j<\num{k}x+r)\right)
+\]
+based on the fact: for $1\leq i\leq q$, $t_i<\num{k}x+r$ iff $\max_{1\leq i\leq q}t_i<\num{k}x+r$.
+
+Now, in $B'''$ replace any conjunction $\bigwedge_{1\leq i\leq q}(\num{k}x+r<t_i)$ by $\bigvee_{1\leq j\leq q}(\bigwedge_{1\leq i\leq q}(t_j<S(t_i))\land(\num{k}x+r<t_j))$, similarly, replace any $\bigwedge_{1\leq i\leq q}(t_i<\num{k}x+r)$ and $\bigvee_{1\leq j\leq q}(\bigwedge_{1\leq i\leq q}(t_i<S(t_j))\land(t_j<\num{k}x+r))$.
+
+Let $B^{(4)}$ denote the formula in disjunctive normal form that obtained from $B'''$ by making the replacements in this step. $B'''$ and $B^{(4)}$ are $\PP$-equivalent.
+
+\step{5}
+from $(\exists x)B$, now we have $(\exists x)B^{(4)}$ that is $\PP$-equivalent to it, where $B^{(4)}$ is in the form $D_1\lor\cdots\lor D_p$, and each $D_i$ is a conjunction of elementary atomic formulas in some of which the variable $x$ occurs.
+
+\sourcepage{8}
+% Scan page 9: printed page 8.
+So $(\exists x)B^{(4)}$ is logically equivalent to
+\begin{equation}
+(\exists x)D_1'\lor\cdots\lor(\exists x)D_r'\lor D_{r+1}'\tag{*}\label{eq:star}
+\end{equation}
+where $x$ occurs in $D_i'$, $1\leq i\leq r$; and $D_{r+1}'$ is a disjunction of conjunctions of elementary atomic formulas in none of which does $x$ occur.
+
+Replace $(\exists x)B^{(4)}$ by (*).
+
+Let's focus on $D_i'$, $1\leq i\leq r$; in $D_i'$, since we have already carried out \textbf{\textit{Step 3}}, there is no conjunct like
+\[
+\num{k_1}x+r_1<s_1\land\cdots\land\num{k_l}x+r_l<s_l
+\quad\text{nor}\quad
+s_1<\num{k_1}x+r_1\land\cdots\land s_l<\num{k_l}x+r_l
+\]
+and there is no conjunct in form $\num{k_1}x\equiv\num{m_1}\pmod{\num{n_1}}\land\cdots\land\num{k_l}x\equiv\num{m_l}\pmod{\num{n_l}}$.
+
+Our implementation of \textbf{\textit{Step 4}} guarantees that there is no conjunct in form of
+\[
+\num{k}x+r<s_1\land\cdots\land\num{k}x+r<s_l
+\quad\text{nor}\quad
+s_1<\num{k}x+r\land\cdots\land s_l<\num{k}x+r.
+\]
+So, for each $i$, $1\leq i\leq r$, $D_i'$ must be in only one possible form:
+\[
+(\num{k}x\equiv\num{m}\pmod{\num{n}})\land(r_1<\num{k_1}x+s_1)\land(\num{k_2}x+s_2<t_2)
+\]
+let $k'=k_1k_2$, $s=s_1k_2+s_2k_1$, $r=r_1k_2+s_2k_1$, $t=t_2k_1+s_1k_2$, then $D_i'$ is a conjunction of the form
+\begin{equation}
+(\num{k}x\equiv\num{m}\pmod{\num{n}})\land(r<\num{k'}x+s)\land(\num{k'}x+s<t)\tag{1}\label{eq:one}
+\end{equation}
+or the same form with one or two conjuncts missing.
+
+\step{6}
+(a) For each $D_i'$ in which two conjunctions are missing, i.e., $D_i'$ is in one of $\num{k}x\equiv\num{m}\pmod{\num{n}}$, or $r<\num{k'}x+s$, or $\num{k'}x+s<t$, we can do something to simplify $(\exists x)D_i'$ as following:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=3pt]
+\item if $D_i'$ is $\num{k}x\equiv\num{m}\pmod{\num{n}}$, replace $(\exists x)D_i'$ by $0<S(0)$ if $(k,n)\mid m$ and by $S(0)<0$ if not;
+\item if $D_i'$ is $r<\num{k'}x+s$, since we always can find an assignment for $x$ to satisfy the inequality, so $(\exists x)D_i'$ is true in $\PP$, we replace it by $0<S(0)$;
+\item if $D_i'$ is $\num{k'}x+s<t$, replace $(\exists x)D_i'$ by $s<t$.
+\end{enumerate}
+(b) For each $D_i'$ in which only one conjunction is missing, we do the following:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=3pt]
+\item if $r<\num{k'}x+s$ is missing, replace $\num{k'}x+s<t$ by $0<\num{k'}x+S(s)\land\num{k'}x+S(s)<S(t)$;
+\item if $\num{k'}x+s<t$ is missing, replace $(\exists x)D_i'$ by $0<S(0)$ if $(k,n)\mid m$ and by $S(0)<0$ if not;
+\item if $\num{k}x\equiv\num{m}\pmod{\num{n}}$ is missing, we have two cases:
+\begin{description}[font=\normalfont,leftmargin=3em]
+\item[case 1:] if $\num{k'}$ is $S(0)$, replace $(\exists x)D_i'$ by $S(r)<t\land s<t$;
+\item[case 2:] if $\num{k'}$ is $S^j(0)$ for $j>1$, replace $D_i'$ by $(x\equiv 0\pmod{\num{k'}})\land(r<x+s)\land(x+s<t)$.
+\end{description}
+\end{enumerate}
+In this step, for each $(\exists x)D_i'$, we either eliminate $(\exists x)$ and the occurences of $x$ in $D_i'$ by our knowledge of number thoery, especially \textbf{\textit{Fact 8}} in the \textbf{Preliminaries} section; or replace $D_i'$ by $D_i''$ which is of the form (1) in pp.~9, $D_i'$ and $D_i''$ are $\PP$-equivalent. After we have made the above replacements, we now have:
+% TRANSCRIPTION: the scan changes the last subscript here to s+1.
+\begin{equation}
+(\exists x)D_1''\lor\cdots\lor(\exists x)D_s''\lor D_{s+1}''\tag{**}\label{eq:double-star}
+\end{equation}
+where $x$ occurs in $D_i''$, $1\leq i\leq r$, further, $D_i''$ is of the form (1); and $D_{s+1}''$ is a disjunction of conjunctions of elementary atomic formulas in none of which does $x$ occur.
+
+Formula (*) and (**) are $\PP$-equivalent.
+
+\sourcepage{9}
+% Scan page 10: printed page 9.
+\step{7}
+We abbreviate formulas $(\exists x)(\num{k}x\equiv\num{m}\pmod{\num{n}})\land(r<\num{k'}x+s)\land(\num{k'}x+s<t)$ as $(\exists x)(1)$, since the scope of the quantifier is of form (1).
+
+Notice the fact that $(\exists x)(1)$ and
+\[
+\begin{aligned}
+(\exists x)\ &(\num{k'}\num{k}x\equiv\num{k'}\num{m}\pmod{\num{k'}\num{n}})\\
+&\land(\num{k}r<\num{k'}\num{k}x+\num{k}s)\land(\num{k'}\num{k}x+\num{k}s<\num{k}t)
+\end{aligned}
+\]
+are $\PP$-equivalent.
+
+So we can replace each $D_i''$ by the appropriate conjunction of the form
+\begin{equation}
+(x\equiv\num{m}\pmod{\num{n}})\land(r<x+s)\land(x+s<t)\tag{2}\label{eq:two}
+\end{equation}
+
+\step{8}
+By the steps so far, we finally can eliminate the quantifier $(\exists x)$ in our formula, and we only need consider the subformulas of the form $(\exists x)(x\equiv\num{m}\pmod{\num{n}})\land(r<x+s)\land(x+s<t)$, which we abbreviate as $(\exists x)(2)$.
+
+Replace each $(\exists x)(2)$ by formula as below which is denoted as (3)
+% TRANSCRIPTION: q as the upper limit and s+j<t are printed in (3).
+\begin{equation}
+\begin{aligned}
+&(r<s\land s+\num{m}<t)\lor\\[-2pt]
+&\quad\bigvee_{1\leq j\leq q}\left(s<S(r)\land s+\num{j}<t\land r+\num{j}\equiv s+\num{m}\pmod{\num{n}}\right)
+\end{aligned}\tag{3}\label{eq:three}
+\end{equation}
+Let's show $(\exists x)(2)$ and (3) are $\PP$-equivalent.
+
+For any assignments $\varphi$, we have following two cases:
+
+case 1: $\val{\varphi}{r}<\val{\varphi}{s}$.
+\begin{quote}
+If $\val{\varphi}{(\exists x)(2)}=\tru$, we know that for any $x\in N$, $\val{\varphi}{r}<x+\val{\varphi}{s}$, so we have $\val{\varphi}{r}<\val{\varphi}{x+s}$; let $x=m+pn$ (for some $p$) and $\val{\varphi}{\num{m}+\num{pn}+s}<\val{\varphi}{t}$, then $\val{\varphi}{s+\num{m}}<\val{\varphi}{t}$.
+
+Thus the first disjunct of (3) holds, i.e. $\val{\varphi}{(3)}=\tru$.
+
+On the other hand, if $\val{\varphi}{(3)}=\tru$ then only the first disjunct of (3) can be true. That is, for the case 1, $\val{\varphi}{(3)}=\tru$ implies $\val{\varphi}{r<s\land s+\num{m}<t}=\tru$, so $\val{\varphi}{s+\num{m}<t}=\tru$.
+
+Now, $\val{\varphi}{(\exists x)(2)}=\tru$ iff there is an assignment $\varphi'$ differing from $\varphi$ at most at $x$ such that $\val{\varphi'}{(2)}=\tru$. Let $\varphi'(x)=m=\varphi(\num{m})$ and $\varphi\equiv_x\varphi'$, then $\varphi'$ satisfies these requirement.
+
+So we have $\val{\varphi}{(\exists x)(2)}=\tru$ iff $\val{\varphi}{(3)}=\tru$.
+\end{quote}
+
+case 2: $\val{\varphi}{r}\geq\val{\varphi}{s}$. Then $\val{\varphi}{s}<(\val{\varphi}{r}+1)$.
+\begin{quote}
+To show that $\val{\varphi}{(\exists x)(2)}=\tru$ implies $\val{\varphi}{(3)}=\tru$:
+
+Since $\val{\varphi}{(\exists x)(2)}=\tru$, by definition, there is an assignment $\varphi'$, $\varphi\equiv_x\varphi'$, $\val{\varphi'}{(2)}=\tru$, let $\varphi'(x)=(m+pn)$ for some $p\in N$, of course, $\val{\varphi'}{m+pn}=m+pn$.
+
+So we get:
+\begin{equation}
+\val{\varphi'}{r}<\val{\varphi'}{m+pn+s}\tag{4}\label{eq:four}
+\end{equation}
+and
+\begin{equation}
+\val{\varphi'}{m+pn+s}<\val{\varphi'}{t}\tag{5}\label{eq:five}
+\end{equation}
+\end{quote}
+
+\sourcepage{10}
+% Scan page 11: printed page 10.
+\begin{quote}
+By inequality (4), there is a $j\in N$ such that $\val{\varphi'}{r}+j=\val{\varphi'}{m+pn+s}$; by inequality (5), $\val{\varphi'}{r}+j<\val{\varphi'}{t}$ and $\val{\varphi'}{r}+j\equiv(m+\val{\varphi'}{s})\pmod n$. If there is such a $j$ where $1\leq j\leq n$, then we will have shown that $\val{\varphi}{(3)}=\tru$. Since there is some $j$ as just described, if $j>n$, then
+\[
+j=j'+hn\quad\text{for some $h$ and $1\leq j'\leq n$, i.e., }j\equiv j'\pmod n\text{ and }j'<j.
+\]
+% TRANSCRIPTION: the following s/t substitutions occur in the scan.
+Since $\val{\varphi'}{s}+j<\val{\varphi'}{t}$ and $\val{\varphi'}{s}+j\equiv(\val{\varphi'}{t}+m)\pmod n$, we have that $\val{\varphi'}{s}+j'<\val{\varphi'}{t}$ and $\val{\varphi'}{s}+j'\equiv(\val{\varphi'}{t}+m)\pmod n$.
+
+\medskip
+To show that $\val{\varphi}{(3)}=\tru$ implies $\val{\varphi}{(\exists x)(2)}=\tru$.
+
+$\val{\varphi}{(3)}=\tru$ implies there is a $j\in N$, $1\leq j\leq n$, and an $h\in N$ such that $\val{\varphi}{r}+j=\val{\varphi}{s}+m+hn$ and $\val{\varphi}{s}+j<\val{\varphi}{t}$. Consider the assignment $\varphi'$ such that $\varphi'\equiv_x\varphi$ and $\varphi'(x)=m+hn$. Then $\varphi'(x)\equiv m\pmod n$, so $\val{\varphi'}{x\equiv m\pmod n}=\tru$. Further, $\val{\varphi'}{r}+j=\val{\varphi'}{x}+\val{\varphi'}{s}$ and $\val{\varphi'}{r}+j<\val{\varphi'}{t}$ and so $\val{\varphi'}{r<x+s}=\tru$ and $\val{\varphi'}{x+s<t}=\tru$.
+
+Hence, $\val{\varphi}{(\exists x)(2)}=\tru$.
+\end{quote}
+
+\step{9}
+Find the disjunctive normal form of the formula obtained by the replacement in \textbf{\textit{Step 8}}, call it formula $C$. By \textbf{\textit{Fact 1}}, we can replace $(\exists x)B$ in $A'''$ by $C$ to get a formula without quantifier $(\exists x)$ and variable $x$, this resulting formula is $\PP$-equivalent to $A'''$, actually is $\PP$-equivalent to $A$.
+
+\statement{Theorem 2}{The set of sentences of $L_n$ that are true in $\PP$ is a recursive set.}
+\proofstart
+Just follows from all the proceding.
+\proofend
+
+\sourcepage{11}
+% Scan page 12: printed page 11.
+\heading{Complexity}
+Let's denote the first order theory of $\PP$ as $PA$. Following theorem presents a super-exponential lower bound of the computational complexity of \textit{any} algorithm that decides $PA$. Of course, the theorem also holds on the algorithm we have just described in previous section. It shows us such a fact that although we can find algorithms to decide Presburger arithmetic, any such algorithm at least with a super-exponential complexity is the best we can do.
+
+\statement{Theorem 3}{There exists a constant $c>0$ such that for every decision procedure (algorithm) $AL$ for Presburger arithmetic (the first order theory of $\PP$), there exists an integer $n_0$ so that for every $n>n_0$ there exists a sentence $F$ of $L_n$ of length $n$ for which $AL$ requires more than $2^{2^{cn}}$ computational steps to decide whether $F\in PA$.}
+
+To prove this theorem, M.J.~Fidcher and M.O.~Rabin developed the following formulas of size proportional to $n$:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.7em,itemsep=3pt]
+\item $R_n(x,y,z)$: $0\leq y<2^{2^n}$, and $z$ is the residue of $x$ mod $y$.
+\item $P_n(x)$: $0\leq x<2^{2^n}$, and $x$ is a prime.
+\item $G_n(x)$: $x$ is the smallest integer divisible by all primes less than $2^{2^n}$.
+\item $M_n(x,y,z)$: $x$, $y$, and $z$ are integers in the range $0$ to $2^{2^n}-1$, and $xy=z$.
+\end{enumerate}
+They used the Prime Number Theorem which says that the number of primes smaller than $m$ is asymptotically equal to $m/\ln m$ and a recursively defined formula $M_n(x,y,z)$ to get $R_n(x,y,z)$: $(y<2^{2^n})\land(x\equiv z\pmod y)$ in the form of $M_n(x,y,z)$ like this
+\[
+z<y\land\exists q\exists w(M_n(y,q,w)\land x=w+z)
+\]
+and to obtain $P_n(x)$ as
+\[
+M_n(x,0,0)\land\forall y\forall z(M_n(y,z,x)\to(y=1)\lor(y=x)).
+\]
+Then by use of $M_n(x,y,z)$, $G_n(x)$, and $R_n(x,y,z)$ to get a formula $Prod_n(x,y,z)$ by expressing the relation:
+\[
+\begin{aligned}
+x,y,z<g(n)\land\forall u\bigl(u<2^{2^n}\to\ &\operatorname{residue}(x,u)\mathbin{\bullet}\operatorname{residue}(y,u)\\
+&=\operatorname{residue}(z,u)\bigr).
+\end{aligned}
+\]
+They showed it requires more than $2^{2^n}$ computational steps to decide whether the sentence of length $O(n)$ and of the form $\exists x\exists y\exists z Prod_n(x,y,z)$ is true in $\PP$, i.e. $\exists x\exists y\exists z Prod_n(x,y,z)\in PA$ or not.
+
+The detail proof of this theorem is so profound that needs at least other ten pages to present, please consult Michael J.~Fisher's paper\cite{fischer} (1974, pp.~27--41).
+
+We also have following theorem regarding to the upper bound of the complexity on decision procedure of $PA$:
+
+\statement{Theorem 4}{For some constant $c$, $PA$ can be decided within space $2^{2^{cn}}$.}
+
+In their paper\cite{ferrante} (1979, pp.~47--54), Jeanne Ferrante and Charles W.~Rackoff proved that structure $\PP$ has such property: for every $n,k,m\in N$, and a formula $F(x_1,x_2,\ldots,x_{k+1})$ which has no more than $n$ quantifiers, if there is an assignment $\varphi$, such that $\val{\varphi}{x_i}\leq m$, for $1\leq i\leq k$, and $\val{\varphi}{\exists x_{k+1} F(x_1,x_2,\ldots,x_{k+1})}=\tru$, than there is an assignmet $\varphi'$, such that
+% TRANSCRIPTION: both semantic evaluations below have subscript varphi in
+% the scan, even though the preceding text introduces varphi'.
+\[
+\val{\varphi}{x_{k+1}}\leq H(n,k,m)
+\quad\text{and}\quad
+\val{\varphi}{\exists x_{k+1}F(x_1,x_2,\ldots,x_{k+1})}=\tru,
+\]
+where
+\[
+H(n,k,m)=(m+1)2^{2^{2^{c(n+k)}}}.
+\]
+They called this as $\PP$ is \textit{$H$-bounded}.
+
+\sourcepage{12}
+% Scan page 13: printed page 12.
+Then for any sentence $F$ of length $n$, we can convert it to an equivalent sentence $(Q_1x_1)\cdots(Q_nx_n)G(x_1,\ldots,x_{k+1})$ in $O(n)$ time. Define $m_i=2^{2^{2^{cn+i}}}$ for $0\leq i\leq n$, notice that $m_i>H(n-i,i-1,m_i)$ for $0\leq i\leq n$. They showed that $F$ is equivalent to $(Q_1x_1)\cdots(Q_nx_n)(G(x_1,\ldots,x_{k+1})\land(x_1\leq m_1)\land\cdots\land(x_n\leq m_n))$. $F$ can be decided in $\PP$ by setting aside for quantifier $Q_1x_1,\ldots,Q_nx_n$, in $2^{2^{cn+i}}+2$ tape squares, because every natural number $\leq 2^{2^{2^{cn+i}}}$ can be written in this space in binary, then decide $F$ by cycling through each quantifier space appropriately, all the time testing the truth of $G$ on different $n$-tuples of natural numbers. A Turing machine can implement this outlined procedure within only $2^{2^{cn}}$ tape squares for some constant $c$.
+
+\vspace{0.6in}
+\heading{Acknowledgement}
+The topic of this essay was assigned by Professor Ann Yasuhara, and she also reviewed the paper carefully. I gratefully acknowledge her guidance in all phases of the essay.
+
+I would also appreciate my wife, Tong Tu, for her patience while I was working on the paper in late nights.
+
+\vspace{0.45in}
+\renewcommand{\refname}{\sffamily References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{9pt}
+\bibitem{presburger}
+Presburger, M., \textit{\"Uber die Vollst\"andigkeit eines gewissen Systems der Arithmetik ganzer Zahlen}, in welchem die \textit{Addition als einzige Operation- hervortritt}. Congr. Math. des Pays Slaves, Warsaw, 1929, 1 pp.~92--101
+
+\bibitem{yasuhara}
+Yasuhara, A., Recursive Function Theory \& Logic, Academic Press, New York, 1971, pp.~285--295
+
+\bibitem{hilbert}
+Hilbert, D., and Bernays, P., \textit{Grundlagen der Mathematik} Vol.~I, Springer, Berlin, 1939, pp.~359--368, or 1968, pp.~368--377
+
+\bibitem{fischer}
+Fischer, M.~J. and Rabin, M.~O., ``Super-exponential complexity of Presburger arithmetic'', Complexity of Computation (R.~M.~Karp, ed.), Proceedings of SIAM-AMS Symposium in Applied Mathematics, 1974, pp.~27--41
+
+\bibitem{ferrante}
+Ferrante, J. and Rackoff, C.~W., The computational complexity of logical theories, Lecture notes in mathematics 718, Springer-Verlag, Berlin-Heidelberg-New York, 1979, pp.~47--54
+\end{thebibliography}
+\end{document}
+
+

@@ -1,0 +1,7 @@
+.lake/
+/audit/
+/audit_full/
+/audit_presburger_essay_theorems/
+/Audit.lean
+__pycache__/
+*.pyc

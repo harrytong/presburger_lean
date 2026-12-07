@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PresburgerEssayChallenge",
+  "solution_module": "PresburgerEssayTheorems",
+  "theorem_names": [
+    "YuTong.Presburger.Essay.theorem1",
+    "YuTong.Presburger.Essay.theorem2",
+    "YuTong.Presburger.Essay.theorem3",
+    "YuTong.Presburger.Essay.theorem4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
