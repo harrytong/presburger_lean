@@ -10,6 +10,32 @@ The formal language has zero, successor, addition, and equality. It excludes gen
 
 The reference materials include the [original essay scan](source/Presburger_Original_Yu_Tong.pdf), the [PDF rendered from LaTeX](source/presburgers_theorem.pdf), and [six desktop captures of Yasuhara’s book, pp. 284–295](source/yasuhara_desktop/).
 
+## Run a quantifier-elimination example
+
+Given a natural number $y$, does there exist a natural number $x$ such that $x+x=y$? For $y=4$, the witness is $x=2$. For $y=5$, there is no witness. This example keeps $y$ free and runs Yasuhara’s nine-step procedure on the formula $\exists x,\;x+x=y$. [EvenDemo.lean](examples/EvenDemo.lean)
+
+From the repository root on the `official-lean-4.36.0` branch, run:
+
+```sh
+lake build +YasuharaIteration:olean
+lake env lean examples/EvenDemo.lean
+```
+
+The first command builds the module the example imports. If Lake prints `Replayed Presburger` followed by six Boolean values, those values come from the existing examples in `Presburger.lean`.
+
+The second command prints the quantifier-free formula produced by `Iteration.eliminate`. It is a long disjunction of inequalities and congruences in $y$. The final two lines are:
+
+```text
+0
+[true, false, true, false, true, false]
+```
+
+The `0` counts the remaining quantifiers. The six Boolean values correspond, in order, to $y=0,1,2,3,4,5$.
+
+Why does a test for evenness produce congruences modulo 4? One branch covers $y=0$. For positive $y$, the other branches try offsets $k=1,2,3,4$ subject to $k<4$ and $2y+k\equiv 2\pmod{4}$. The strict bound excludes 4, and parity excludes 1 and 3. With $k=2$, the congruence holds exactly when $y$ is even.
+
+The formalization was developed with AI assistance. When you run the example, the elimination procedure generates the formula and Lean checks the proof of `EvenDemo.result_iff_even`. That theorem uses `Iteration.eliminate_correct` to prove that **for every natural number** $y$, the generated formula holds exactly when $2\mid y$. [Elimination correctness proof](YasuharaIteration.lean)
+
 ## The four theorems
 
 All four declarations are in the namespace `YuTong.Presburger.Essay`. Both complexity results use the same concrete tape-machine model. Here $n$ counts tokens in the encoding of the **original** sentence. [Machine model and cost definitions](PresburgerMachineModel.lean)
