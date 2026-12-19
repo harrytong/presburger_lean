@@ -206,20 +206,42 @@ theorem exit_move (key : Fin core.states) (v : Option Bool) (di dw : TapeMachine
   have decodedSlot : slot ((readSlot q).val-offset) = q := (congrArg slot index).trans back
   exact chosen.trans (congrArg resumeAt decodedSlot)
 
+-- A separate theorem lets external checkers use the equality without
+-- re-inferring the local case split inside the interpreter transition.
+theorem decodeCode_halt_token (ans : Bool) (cell : Option Bool) :
+    decodeCode 0 (.token (if ans then Encoding.Token.var else Encoding.Token.zero)) cell =
+      .halt ans := by
+  cases ans <;> rfl
+
 theorem exit_halt (key : Fin core.states) (ans : Bool) (cell : Option Bool) :
     interpreter.transition (bankState key (readSlot 0))
       (.token (if ans then Encoding.Token.var else Encoding.Token.zero)) cell=.halt ans := by
   let sym := TapeMachine.InputSymbol.token (if ans then Encoding.Token.var else Encoding.Token.zero)
-  have op : decodeCode 0 sym cell=.halt ans := by cases ans <;> rfl
   have done : onStop key (readSlot 0) cell ans=.halt ans := ite_eq_right
     (show ¬offset+14≤(readSlot 0).val by
       have h := slot_value (0 : ReadState)
       change (readSlot 0).val=offset+0 at h
       omega)
-  exact (terminal_rule key 0 sym cell ans op).trans done
+  exact (terminal_rule key 0 sym cell ans (decodeCode_halt_token ans cell)).trans done
 
 def coreFrame (q : ReadState) (l : Bool) (pos x tm pk : Nat) (m : Memory) :=
   liftConfig inCore (frame (ready q l) pos x tm pk m)
+
+-- A read can advance the input head while leaving the work head and tape unchanged.
+theorem tick_preserve_work (p : TapeMachine.Program) (q u : Fin p.states)
+    (src : TapeMachine.Word) (pos x tm pk : Nat) (m : Memory)
+    (sym : TapeMachine.InputSymbol) (d : TapeMachine.Motion)
+    (seen : TapeMachine.scanInput src pos = sym)
+    (step : p.transition q sym (m x) = .move u (m x) d .stay)
+    (hp : TapeMachine.shift pos d ≤ src.length+1) (room : x+1 ≤ pk) :
+    TapeMachine.tick p src (atCell (.inl q) pos x tm pk m) =
+      atCell (.inl u) (TapeMachine.shift pos d) x (tm+1) pk m := by
+  change TapeMachine.perform src (atCell (.inl q) pos x tm pk m)
+    (p.transition q (TapeMachine.scanInput src pos) (m x)) = _
+  rw [seen, step]
+  change atCell (.inl u) (min (TapeMachine.shift pos d) (src.length+1)) x (tm+1)
+    (max pk (x+1)) (store m x (m x)) = _
+  rw [min_eq_left hp, max_eq_left room, show store m x (m x) = m from keep_cell m x]
 
 /-- The back edge runs the decoded move on the tagged tape and enters register
 zero, the shared sensing entry, at the actual next unary state pointer. -/
@@ -266,15 +288,12 @@ theorem move_to_sense (key : Fin core.states) (v : Option Bool) (di dw : TapeMac
   let slotQ := bankState key (readSlot q)
   have enter : TapeMachine.tick interpreter src (atCell (.inl slotQ) pos (2*b) tm pk mem) =
       coreFrame q l pos (2*b) (tm+1) pk mem := by
-    change TapeMachine.perform src (atCell (.inl slotQ) pos (2*b) tm pk mem)
-      (interpreter.transition slotQ (TapeMachine.scanInput src pos) (mem (2*b)))=_
-    rw [show interpreter.transition slotQ (TapeMachine.scanInput src pos) (mem (2*b))=
-      .move (inCore (packReg (ready q l))) (mem (2*b)) .stay .stay by
-      simpa only [flag] using exit_move key v di dw (TapeMachine.scanInput src pos) (mem (2*b))]
-    change atCell (.inl (inCore (packReg (ready q l)))) (min pos (src.length+1)) (2*b) (tm+1)
-      (max pk (2*b+1)) (store mem (2*b) (mem (2*b)))=_
-    rw [min_eq_left hp,max_eq_left (show 2*b+1≤pk by dsimp only [b]; omega),
-      show store mem (2*b) (mem (2*b))=mem from keep_cell mem (2*b)]; rfl
+    have step : interpreter.transition slotQ (TapeMachine.scanInput src pos) (mem (2*b)) =
+        .move (inCore (packReg (ready q l))) (mem (2*b)) .stay .stay := by
+      simpa only [flag] using exit_move key v di dw (TapeMachine.scanInput src pos) (mem (2*b))
+    exact tick_preserve_work interpreter slotQ (inCore (packReg (ready q l))) src pos
+      (2*b) tm pk mem (TapeMachine.scanInput src pos) .stay rfl step hp
+      (show 2*b+1 ≤ pk by dsimp only [b]; omega)
   let initial := atCell (.inl slotQ) pos (2*b) tm pk mem
   have first := (travel_one interpreter src initial).trans enter
   exact (travel_add interpreter src 1 dt initial).trans
@@ -600,11 +619,8 @@ theorem read_tick (key : Fin core.states) (src : TapeMachine.Word) (q u : ReadSt
     (hp : pos+1 ≤ src.length+1) (room : x+1≤pk) :
     TapeMachine.tick interpreter src (atCell (.inl (bankState key (readSlot q))) pos x tm pk m) =
       atCell (.inl (bankState key (readSlot u))) (pos+1) x (tm+1) pk m := by
-  change TapeMachine.perform src (atCell (.inl (bankState key (readSlot q))) pos x tm pk m)
-    (interpreter.transition (bankState key (readSlot q)) (TapeMachine.scanInput src pos) (m x))=_
-  rw [seen,reader_move_tick key q u _ _ step]
-  change atCell (.inl (bankState key (readSlot u))) (min (pos+1) (src.length+1)) x (tm+1) (max pk (x+1)) (store m x (m x))=_
-  rw [min_eq_left hp,max_eq_left room,show store m x (m x)=m from keep_cell m x]
+  exact tick_preserve_work interpreter (bankState key (readSlot q)) (bankState key (readSlot u))
+    src pos x tm pk m (.token tok) .right seen (reader_move_tick key q u _ _ step) hp room
 
 theorem moving_opcode {n : Nat} (target : Fin n) (key : Fin core.states) (v : Option Bool)
     (di dw : TapeMachine.Motion) (src w : TapeMachine.Word) (work : Memory) (i j pos f tm pk : Nat)
@@ -655,16 +671,29 @@ theorem moving_opcode {n : Nat} (target : Fin n) (key : Fin core.states) (v : Op
   rw [lengthEq,clockEq] at path
   exact path
 
+theorem halting_opcode_scan {n : Nat} (ans : Bool) (src : TapeMachine.Word) (pos : Nat)
+    (row : Reads src pos (actionWord (.halt ans : TapeMachine.Action n))) :
+    TapeMachine.scanInput src pos = .token (if ans then Encoding.Token.var else Encoding.Token.zero) := by
+  cases ans <;> exact row.1
+
+-- Prove the one-step computation while the transition function is abstract.
+theorem travel_one_halt_of_scan (p : TapeMachine.Program) (q : Fin p.states) (ans : Bool)
+    (src : TapeMachine.Word) (pos x tm pk : Nat) (m : Memory) (sym : TapeMachine.InputSymbol)
+    (seen : TapeMachine.scanInput src pos = sym) (stop : p.transition q sym (m x) = .halt ans) :
+    travelRun p src 1 (atCell (.inl q) pos x tm pk m) =
+      atCell (.inr ans) pos x (tm+1) pk m := by
+  change TapeMachine.perform src (atCell (.inl q) pos x tm pk m)
+    (p.transition q (TapeMachine.scanInput src pos) (m x)) = _
+  rw [seen, stop]
+  rfl
+
 theorem halting_opcode {n : Nat} (key : Fin core.states) (ans : Bool) (src : TapeMachine.Word)
     (pos x tm pk : Nat) (m : Memory) (row : Reads src pos (actionWord (.halt ans : TapeMachine.Action n))) :
     travelRun interpreter src 1 (atCell (.inl (bankState key (readSlot 0))) pos x tm pk m) =
       atCell (.inr ans) pos x (tm+1) pk m := by
-  have seen : TapeMachine.scanInput src pos=.token (if ans then Encoding.Token.var else Encoding.Token.zero) := by
-    cases ans <;> exact row.1
-  change TapeMachine.perform src (atCell (.inl (bankState key (readSlot 0))) pos x tm pk m)
-    (interpreter.transition (bankState key (readSlot 0))
-    (TapeMachine.scanInput src pos) (m x))=_
-  rw [seen,exit_halt]; rfl
+  exact travel_one_halt_of_scan interpreter (bankState key (readSlot 0)) ans src pos x tm pk m
+    (.token (if ans then Encoding.Token.var else Encoding.Token.zero))
+    (halting_opcode_scan (n := n) ans src pos row) (exit_halt key ans (m x))
 
 theorem initialized_loop (p : TapeMachine.Program) (pad : TapeMachine.Word) (extra : Nat) :
     let w := description p ++ pad
